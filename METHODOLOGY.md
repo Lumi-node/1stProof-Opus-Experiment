@@ -4,16 +4,36 @@
 
 This document describes the methodology used to evaluate Claude Opus 4.6 on the 1stProof benchmark, ensuring reproducibility and scientific rigor.
 
+This experiment tests **multiple reasoning modes** to compare different approaches to research-level mathematics problems.
+
 ## Experimental Design
 
 ### Model Configuration
 
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
-| Model | `claude-opus-4-6-20250929` | Newest Claude model, not yet tested on 1stProof |
-| Temperature | 0 | Ensures deterministic, reproducible outputs |
-| Max Tokens | 16,000 | Allows detailed mathematical proofs |
+| Model | `claude-opus-4-6` | Newest Claude model (Feb 2026), not yet tested on 1stProof |
+| Max Output Tokens | 32,768 | Allows detailed mathematical proofs (Opus 4.6 supports up to 128K) |
+| Adaptive Thinking | `effort: "max"` | Maximum reasoning depth for research problems |
 | System Prompt | See below | Instructs for rigorous mathematical standards |
+
+### Response Modes Tested
+
+We test **5 different reasoning approaches** for each question:
+
+| Mode | Temperature | Description |
+|------|-------------|-------------|
+| **Zero-Shot** | 0 | Single attempt, no special prompting |
+| **Chain-of-Thought** | 0 | Explicit "think step by step" prompting |
+| **Extended Thinking** | 1 | Claude's adaptive thinking mode with `effort: "max"` |
+| **Multi-Attempt** | 0.3, 0.5, 0.7 | 3 independent attempts with temperature variation |
+| **Self-Critique** | 0 | Generate → Review → Refine cycle |
+
+This allows comparison of:
+- Prompting strategies (zero-shot vs. chain-of-thought)
+- Internal reasoning (standard vs. extended thinking)
+- Sampling diversity (deterministic vs. varied temperature)
+- Iterative refinement (single pass vs. self-critique)
 
 ### System Prompt
 
