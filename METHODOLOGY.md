@@ -50,19 +50,36 @@ Your response must:
 This is part of the 1stProof benchmark evaluation. Solve autonomously without asking for clarification.
 ```
 
-### Evaluation Criteria (from 1stProof)
+### Alignment with 1stProof Guidelines
 
-Per the benchmark rules, AI responses must:
-- Be produced **autonomously** without human mathematical input
-- Meet standards of **rigor and scholarship** found in mathematics literature
-- Provide **citations** to peer-reviewed journals or arXiv preprints
-- Not rely on human assistance to isolate the problem's core
+The 1stProof authors explicitly state they have **not specified a formal grading scheme**. They note:
+
+> "We have not specified a formal grading scheme for answers... correct answers are not always unique — there may be multiple proofs or, alternatively, multiple counterexamples."
+
+The benchmark authors encourage community experimentation to answer:
+> "What is an appropriate prompting strategy? What format should an answer take?"
+
+**Our multi-mode comparison directly addresses this research question.**
+
+### Core Evaluation Criterion (from 1stProof)
+
+An AI model successfully answers if it can:
+> "produce in an autonomous way a proof that conforms to the levels of rigor and scholarship prevailing in the mathematics literature."
+
+### Our Compliance
+
+| Requirement | Our Approach |
+|-------------|--------------|
+| **Autonomous** | No human mathematical input during generation |
+| **Rigor standards** | System prompt instructs publication-quality proofs |
+| **Citations** | System prompt requests peer-reviewed references |
+| **No human isolation** | Questions submitted exactly as extracted from paper |
 
 ## Execution Protocol
 
-### Single-Attempt Policy
+### Multi-Mode Comparison (Contribution to 1stProof Research)
 
-Each question receives exactly **one** API call. This matches the 1stProof benchmark's evaluation standard where "current state-of-the-art systems struggle to answer many of our questions when allowed only a single attempt."
+Unlike the authors' "one shot" protocol, we test **multiple prompting strategies** to contribute data on what approaches work best. This aligns with their stated interest in understanding effective prompting strategies.
 
 ### No Human Intervention
 
