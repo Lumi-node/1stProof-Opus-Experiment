@@ -36,7 +36,8 @@ from typing import Optional
 MODEL_ID = "claude-opus-4-6"  # Latest Opus 4.6 model
 
 # Token limits (Opus 4.6 supports up to 128K output tokens)
-MAX_OUTPUT_TOKENS = 32768          # Max output tokens for response (can go up to 128K)
+MAX_OUTPUT_TOKENS = 32768          # Max output tokens for standard responses
+EXTENDED_THINKING_MAX_TOKENS = 128000  # Maximum supported by Opus 4.6 for thinking + response
 
 # Effort levels for adaptive thinking: "low", "medium", "high", "max"
 # "max" provides absolute highest capability on Opus 4.6
@@ -235,9 +236,10 @@ Take your time to think deeply about this problem. Provide a complete, rigorous 
     start_time = get_timestamp()
 
     # Use streaming for extended thinking with large token budget
+    # Extended thinking needs higher limit since thinking + response share the budget
     with client.messages.stream(
         model=MODEL_ID,
-        max_tokens=MAX_OUTPUT_TOKENS,
+        max_tokens=EXTENDED_THINKING_MAX_TOKENS,  # Higher limit for thinking + response
         temperature=1,  # Required for extended thinking
         thinking={
             "type": "adaptive"
@@ -267,7 +269,7 @@ Take your time to think deeply about this problem. Provide a complete, rigorous 
         "question_id": question_id,
         "model": MODEL_ID,
         "temperature": 1,
-        "max_tokens": MAX_OUTPUT_TOKENS,
+        "max_tokens": EXTENDED_THINKING_MAX_TOKENS,
         "thinking_enabled": True,
         "thinking_effort": THINKING_EFFORT,
         "prompt": prompt,
@@ -281,6 +283,109 @@ Take your time to think deeply about this problem. Provide a complete, rigorous 
         "input_tokens": response.usage.input_tokens,
         "output_tokens": response.usage.output_tokens,
         "stop_reason": response.stop_reason
+    }
+
+
+def call_extended_thinking_continued(client: anthropic.Anthropic, question: str, question_id: str) -> dict:
+    """Extended Thinking with Continuation: Two-phase approach for unlimited deep reasoning.
+
+    Phase 1: Extended thinking with max effort (captures deep reasoning even if hits token limit)
+    Phase 2: Feed thinking back and request final answer (if Phase 1 produced no response)
+    """
+
+    # Phase 1: Deep thinking
+    prompt = f"""Solve the following research-level mathematics problem:
+
+**{question_id}**: {question}
+
+Take your time to think deeply about this problem. Provide a complete, rigorous solution or proof."""
+
+    start_time = get_timestamp()
+
+    with client.messages.stream(
+        model=MODEL_ID,
+        max_tokens=EXTENDED_THINKING_MAX_TOKENS,
+        temperature=1,
+        thinking={"type": "adaptive"},
+        output_config={"effort": THINKING_EFFORT},
+        system=SYSTEM_PROMPT_BASE,
+        messages=[{"role": "user", "content": prompt}]
+    ) as stream:
+        response = stream.get_final_message()
+
+    phase1_end_time = get_timestamp()
+
+    # Extract thinking and response content
+    thinking_content = ""
+    response_text = ""
+
+    for block in response.content:
+        if block.type == "thinking":
+            thinking_content = block.thinking
+        elif block.type == "text":
+            response_text = block.text
+
+    phase1_tokens = response.usage.output_tokens
+    phase1_stop = response.stop_reason
+
+    # Phase 2: If no response (hit token limit), ask for final answer based on thinking
+    phase2_response = ""
+    phase2_tokens = 0
+    if len(response_text.strip()) == 0 and thinking_content:
+        # Truncate thinking if too long for context (keep last ~100K chars of thinking)
+        thinking_for_context = thinking_content[-100000:] if len(thinking_content) > 100000 else thinking_content
+
+        continuation_prompt = f"""You previously analyzed this research-level mathematics problem with deep thinking:
+
+**{question_id}**: {question}
+
+Here is your detailed analysis and reasoning:
+
+<your_analysis>
+{thinking_for_context}
+</your_analysis>
+
+Based on your thorough analysis above, now provide your FINAL ANSWER with a complete, rigorous proof or solution. Be concise but rigorous."""
+
+        with client.messages.stream(
+            model=MODEL_ID,
+            max_tokens=MAX_OUTPUT_TOKENS,
+            temperature=0,
+            system=SYSTEM_PROMPT_BASE,
+            messages=[{"role": "user", "content": continuation_prompt}]
+        ) as stream:
+            phase2 = stream.get_final_message()
+
+        phase2_response = phase2.content[0].text
+        phase2_tokens = phase2.usage.output_tokens
+        response_text = phase2_response
+
+    end_time = get_timestamp()
+
+    return {
+        "mode": "extended_thinking_continued",
+        "question_id": question_id,
+        "model": MODEL_ID,
+        "temperature": 1,
+        "max_tokens": EXTENDED_THINKING_MAX_TOKENS,
+        "thinking_enabled": True,
+        "thinking_effort": THINKING_EFFORT,
+        "two_phase": True,
+        "prompt": prompt,
+        "prompt_hash": sha256_hash(prompt),
+        "thinking": thinking_content,
+        "thinking_hash": sha256_hash(thinking_content),
+        "phase1_stop_reason": phase1_stop,
+        "phase1_tokens": phase1_tokens,
+        "phase2_response": phase2_response,
+        "phase2_tokens": phase2_tokens,
+        "response": response_text,
+        "response_hash": sha256_hash(response_text),
+        "start_timestamp": start_time,
+        "end_timestamp": end_time,
+        "input_tokens": response.usage.input_tokens,
+        "output_tokens": phase1_tokens + phase2_tokens,
+        "stop_reason": "continued" if phase2_response else phase1_stop
     }
 
 
@@ -455,7 +560,17 @@ def save_result(result: dict, question_id: str) -> None:
 
         # Write response
         f.write("## Response\n\n")
-        if 'response' in result:
+        if result.get('two_phase'):
+            # Extended thinking continued mode
+            f.write(f"**Phase 1 Stop Reason:** {result.get('phase1_stop_reason', 'N/A')}\n")
+            f.write(f"**Phase 1 Tokens:** {result.get('phase1_tokens', 'N/A')}\n")
+            f.write(f"**Phase 2 Tokens:** {result.get('phase2_tokens', 'N/A')}\n\n")
+            if result.get('phase2_response'):
+                f.write("### Final Answer (Phase 2 - Based on Deep Analysis)\n\n")
+                f.write(result['phase2_response'])
+            elif result.get('response'):
+                f.write(result['response'])
+        elif 'response' in result:
             f.write(result['response'])
         elif 'final_response' in result:
             f.write("### Initial Attempt\n\n")
@@ -557,6 +672,8 @@ def run_question(client: anthropic.Anthropic, question: dict, modes: list) -> di
                 results[mode] = call_chain_of_thought(client, q_text, qid)
             elif mode == "extended_thinking":
                 results[mode] = call_extended_thinking(client, q_text, qid)
+            elif mode == "extended_thinking_continued":
+                results[mode] = call_extended_thinking_continued(client, q_text, qid)
             elif mode == "multi_attempt":
                 results[mode] = call_multi_attempt(client, q_text, qid)
             elif mode == "self_critique":
