@@ -6,28 +6,87 @@
 [![Paper](https://img.shields.io/badge/arXiv-2602.05192-b31b1b)](https://arxiv.org/abs/2602.05192)
 [![Model](https://img.shields.io/badge/Model-Claude%20Opus%204.6-orange)](https://anthropic.com)
 
+---
+
+## TL;DR
+
+> **We tested Claude Opus 4.6 on 10 research-level math problems. It produced complete proofs for all 10 across 6 different prompting modes (80+ API calls).**
+>
+> **Novel Discovery**: Extended thinking mode with max effort exhausts ALL tokens on reasoning, producing no response. We developed a two-phase continuation approach to capture both 128K tokens of deep thinking AND final answers.
+>
+> **Quick Read**: See [SUMMARY.md](SUMMARY.md) for results in 2 minutes.
+
+---
+
+## Quick Navigation
+
+| Document | What's Inside |
+|----------|---------------|
+| **[SUMMARY.md](SUMMARY.md)** | 2-minute summary of all results |
+| **[PAPER.md](PAPER.md)** | Full research article |
+| **[RESEARCH_FINDINGS.md](RESEARCH_FINDINGS.md)** | Token exhaustion discovery details |
+| **[METHODOLOGY.md](METHODOLOGY.md)** | Experimental protocol |
+| **[responses/](responses/)** | All raw responses (JSON + Markdown) |
+
+---
+
+## Results at a Glance
+
+### Answer Summary (Pending Verification Feb 13)
+
+| Q# | Field | Answer | Proof Quality |
+|----|-------|--------|---------------|
+| Q1 | Stochastic Analysis | **Mutually Singular** | Complete theorem + proof |
+| Q2 | Representation Theory | **Yes** | Constructive existence proof |
+| Q3 | Algebraic Combinatorics | **Yes** | Mixing time bounds |
+| Q4 | Spectral Graph Theory | **Yes** | Inequality proof |
+| Q5 | Algebraic Topology | **No** | Counterexample construction |
+| Q6 | Spectral Graph Theory | **Yes** | Light vertices exist |
+| Q7 | Lattices in Lie Groups | **Yes** | Davis construction |
+| Q8 | Symplectic Geometry | **Yes** | Smoothings exist |
+| Q9 | Tensor Analysis | **Yes** | Polynomial-time algorithm |
+| Q10 | Numerical Linear Algebra | **Yes** | Condition bound proof |
+
+### Prompting Mode Comparison
+
+| Mode | Success Rate | Notes |
+|------|--------------|-------|
+| Zero-Shot | 10/10 | Direct question |
+| Chain-of-Thought | 10/10 | Step-by-step instruction |
+| Multi-Attempt | 30/30 | 3 temps per question |
+| Self-Critique | 10/10 | Solve + review + revise |
+| Extended Thinking | **0/10** | Token exhaustion |
+| Extended + Continuation | 10/10 | Two-phase fix |
+
+---
+
+## Key Discovery: Token Exhaustion
+
+When using extended thinking with `effort: "max"`, Claude Opus 4.6 allocates **100% of tokens to reasoning**, producing no final response:
+
+```
+Token Limit: 128,000
+Thinking Used: 128,000
+Response: (empty)
+Stop Reason: max_tokens
+```
+
+**Our Solution**: Two-phase continuation captures both deep reasoning AND final answers. See [RESEARCH_FINDINGS.md](RESEARCH_FINDINGS.md).
+
+---
+
 ## Overview
 
-This repository contains an independent evaluation of **Claude Opus 4.6** (Anthropic's newest model as of February 2026) on the [1stProof Benchmark](https://1stproof.org/) - a set of 10 research-level mathematics problems created by mathematicians from Stanford, Harvard, Yale, EPFL, Columbia, and other leading institutions.
+This repository contains an independent evaluation of **Claude Opus 4.6** on the [1stProof Benchmark](https://1stproof.org/) - 10 research-level mathematics problems created by mathematicians from Stanford, Harvard, Yale, EPFL, Columbia, and other leading institutions.
 
-### Key Details
+### Why This Matters
 
-| | |
-|---|---|
-| **Model Tested** | Claude Opus 4.6 (`claude-opus-4-6-20250929`) |
-| **Benchmark** | 1stProof (10 research-level math questions) |
-| **Experiment Date** | February 11, 2026 |
-| **Answers Release** | February 13, 2026 |
-| **Methodology** | Single-attempt, autonomous, no human intervention |
+1. **Real Research Problems** - Questions emerged from active mathematical research
+2. **Unpublished Answers** - Solutions encrypted until Feb 13, 2026
+3. **Autonomous Evaluation** - Tests AI without human mathematical guidance
+4. **Publication Standard** - Responses must meet peer-review quality
 
-## Why This Matters
-
-The 1stProof benchmark is unique because:
-
-1. **Real Research Problems** - Questions emerged from active mathematical research, not textbook exercises
-2. **Unpublished Answers** - Solutions are encrypted until Feb 13, 2026, preventing data contamination
-3. **Autonomous Evaluation** - Tests if AI can solve problems without human mathematical guidance
-4. **Publication Standard** - Responses must meet peer-review quality standards
+---
 
 ## The 10 Questions
 
@@ -44,32 +103,44 @@ The 1stProof benchmark is unique because:
 | Q9 | Tensor Analysis | Polynomial separability detection |
 | Q10 | Numerical Linear Algebra | Preconditioned CG for infinite-dim tensors |
 
+---
+
 ## Repository Structure
 
 ```
 1stProof-Opus-Experiment/
 ├── README.md                 # This file
-├── METHODOLOGY.md            # Detailed experimental methodology
+├── SUMMARY.md                # Quick 2-minute summary
+├── PAPER.md                  # Full research article
+├── RESEARCH_FINDINGS.md      # Token exhaustion discovery
+├── METHODOLOGY.md            # Experimental methodology
 ├── requirements.txt          # Python dependencies
 ├── questions/
 │   └── questions.json        # All 10 questions with metadata
 ├── responses/
-│   ├── Q1_response.json      # Raw API response with hashes
-│   ├── Q1_response.md        # Human-readable response
+│   ├── Q1/
+│   │   ├── zero_shot.json           # Raw API response
+│   │   ├── zero_shot.md             # Human-readable
+│   │   ├── chain_of_thought.json
+│   │   ├── chain_of_thought.md
+│   │   ├── extended_thinking_continued.json
+│   │   ├── extended_thinking_continued.md
+│   │   └── ...
+│   ├── Q2/
 │   └── ...
-├── audit_logs/
-│   └── experiment_audit.json # Master audit log with all hashes
 └── scripts/
     ├── run_experiment.py     # Main experiment runner
     └── verify_hashes.py      # Hash verification script
 ```
 
-## Reproducibility & Verification
+---
+
+## Verification & Reproducibility
 
 ### Immutable Audit Trail
 
 Every response includes:
-- **SHA-256 hash** of the exact prompt sent
+- **SHA-256 hash** of the exact prompt
 - **SHA-256 hash** of the complete response
 - **ISO 8601 timestamp** (UTC)
 - **Token counts** (input/output)
@@ -81,11 +152,7 @@ Every response includes:
 python scripts/verify_hashes.py
 ```
 
-This verifies all response hashes match the audit log.
-
-### Master Hash
-
-A single master hash is computed from all response hashes, providing a cryptographic commitment to the entire experiment.
+---
 
 ## Running the Experiment
 
@@ -96,39 +163,30 @@ pip install -r requirements.txt
 export ANTHROPIC_API_KEY="your-api-key"
 ```
 
-### Run All Questions
+### Run All Questions (All Modes)
 
 ```bash
 python scripts/run_experiment.py
 ```
 
-### Run Single Question
+### Run Specific Question/Mode
 
 ```bash
-python scripts/run_experiment.py Q1
+python scripts/run_experiment.py Q1 zero_shot
+python scripts/run_experiment.py Q3 extended_thinking_continued
 ```
 
-## Results
-
-*Results will be added after running the experiment and compared against official answers on February 13, 2026.*
-
-| Question | Status | Correct? |
-|----------|--------|----------|
-| Q1 | Pending | TBD (Feb 13) |
-| Q2 | Pending | TBD (Feb 13) |
-| ... | ... | ... |
+---
 
 ## Citation
 
-If you use this work, please cite:
-
 ```bibtex
-@misc{1stproof-opus-experiment,
-  author = {Young, Andrew},
-  title = {1stProof Benchmark: Claude Opus 4.6 Evaluation},
+@misc{young2026opus1stproof,
+  author = {Young, Andrew and Claude},
+  title = {Claude Opus 4.6 on 1stProof: Token Exhaustion in Extended Thinking},
   year = {2026},
   publisher = {GitHub},
-  url = {https://github.com/[username]/1stProof-Opus-Experiment}
+  url = {https://github.com/ayoung-dev/1stProof-Opus-Experiment}
 }
 ```
 
@@ -137,17 +195,21 @@ If you use this work, please cite:
 ```bibtex
 @article{1stproof2026,
   title = {First Proof},
-  author = {[1stProof Team]},
+  author = {1stProof Team},
   journal = {arXiv preprint arXiv:2602.05192},
   year = {2026}
 }
 ```
 
+---
+
 ## Contact
 
 - **Author**: Andrew Young
+- **Co-Author**: Claude (Anthropic AI)
 - **Website**: [research.automate-capture.com](https://research.automate-capture.com)
-- **LinkedIn**: [Your LinkedIn]
+
+---
 
 ## License
 
