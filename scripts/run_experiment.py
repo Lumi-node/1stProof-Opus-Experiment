@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-1stProof Benchmark Experiment Runner - Enhanced Version
-========================================================
+1stProof Benchmark Experiment Runner - Enhanced Version (Streaming)
+====================================================================
 Tests Claude Opus 4.6 on the 1stProof research-level mathematics benchmark
 using multiple reasoning modes for comparison.
+
+Uses streaming API to handle long-running requests (required for large max_tokens).
 
 Response Modes:
 1. Zero-Shot: Single attempt, no guidance
@@ -126,11 +128,11 @@ def ensure_dir(path: Path) -> None:
 
 
 # =============================================================================
-# API CALL FUNCTIONS
+# STREAMING API CALL FUNCTIONS
 # =============================================================================
 
 def call_zero_shot(client: anthropic.Anthropic, question: str, question_id: str) -> dict:
-    """Zero-shot: Single attempt with no special prompting."""
+    """Zero-shot: Single attempt with no special prompting. Uses streaming."""
 
     prompt = f"""Solve the following research-level mathematics problem:
 
@@ -140,13 +142,15 @@ Provide a complete, rigorous solution or proof."""
 
     start_time = get_timestamp()
 
-    response = client.messages.create(
+    # Use streaming to handle long requests
+    with client.messages.stream(
         model=MODEL_ID,
         max_tokens=MAX_OUTPUT_TOKENS,
         temperature=0,
         system=SYSTEM_PROMPT_BASE,
         messages=[{"role": "user", "content": prompt}]
-    )
+    ) as stream:
+        response = stream.get_final_message()
 
     end_time = get_timestamp()
     response_text = response.content[0].text
@@ -171,7 +175,7 @@ Provide a complete, rigorous solution or proof."""
 
 
 def call_chain_of_thought(client: anthropic.Anthropic, question: str, question_id: str) -> dict:
-    """Chain-of-Thought: Explicit step-by-step prompting."""
+    """Chain-of-Thought: Explicit step-by-step prompting. Uses streaming."""
 
     prompt = f"""Solve the following research-level mathematics problem step by step.
 
@@ -188,13 +192,14 @@ Provide a complete, rigorous solution."""
 
     start_time = get_timestamp()
 
-    response = client.messages.create(
+    with client.messages.stream(
         model=MODEL_ID,
         max_tokens=MAX_OUTPUT_TOKENS,
         temperature=0,
         system=SYSTEM_PROMPT_COT,
         messages=[{"role": "user", "content": prompt}]
-    )
+    ) as stream:
+        response = stream.get_final_message()
 
     end_time = get_timestamp()
     response_text = response.content[0].text
@@ -219,7 +224,7 @@ Provide a complete, rigorous solution."""
 
 
 def call_extended_thinking(client: anthropic.Anthropic, question: str, question_id: str) -> dict:
-    """Extended Thinking: Use Claude's adaptive thinking mode with max effort."""
+    """Extended Thinking: Use Claude's adaptive thinking mode with max effort. Uses streaming."""
 
     prompt = f"""Solve the following research-level mathematics problem:
 
@@ -229,9 +234,8 @@ Take your time to think deeply about this problem. Provide a complete, rigorous 
 
     start_time = get_timestamp()
 
-    # Opus 4.6 uses adaptive thinking with effort parameter (budget_tokens is deprecated)
-    # effort goes in output_config, not as top-level param
-    response = client.messages.create(
+    # Use streaming for extended thinking with large token budget
+    with client.messages.stream(
         model=MODEL_ID,
         max_tokens=MAX_OUTPUT_TOKENS,
         temperature=1,  # Required for extended thinking
@@ -243,7 +247,8 @@ Take your time to think deeply about this problem. Provide a complete, rigorous 
         },
         system=SYSTEM_PROMPT_BASE,
         messages=[{"role": "user", "content": prompt}]
-    )
+    ) as stream:
+        response = stream.get_final_message()
 
     end_time = get_timestamp()
 
@@ -280,7 +285,7 @@ Take your time to think deeply about this problem. Provide a complete, rigorous 
 
 
 def call_multi_attempt(client: anthropic.Anthropic, question: str, question_id: str) -> list:
-    """Multi-Attempt: 3 independent attempts with temperature variation."""
+    """Multi-Attempt: 3 independent attempts with temperature variation. Uses streaming."""
 
     prompt = f"""Solve the following research-level mathematics problem:
 
@@ -294,13 +299,14 @@ Provide a complete, rigorous solution or proof."""
     for i, temp in enumerate(temperatures, 1):
         start_time = get_timestamp()
 
-        response = client.messages.create(
+        with client.messages.stream(
             model=MODEL_ID,
             max_tokens=MAX_OUTPUT_TOKENS,
             temperature=temp,
             system=SYSTEM_PROMPT_BASE,
             messages=[{"role": "user", "content": prompt}]
-        )
+        ) as stream:
+            response = stream.get_final_message()
 
         end_time = get_timestamp()
         response_text = response.content[0].text
@@ -330,7 +336,7 @@ Provide a complete, rigorous solution or proof."""
 
 
 def call_self_critique(client: anthropic.Anthropic, question: str, question_id: str) -> dict:
-    """Self-Critique: Generate → Review → Refine cycle."""
+    """Self-Critique: Generate → Review → Refine cycle. Uses streaming."""
 
     # Step 1: Initial attempt
     initial_prompt = f"""Solve the following research-level mathematics problem:
@@ -341,13 +347,14 @@ Provide a complete, rigorous solution or proof."""
 
     start_time = get_timestamp()
 
-    initial_response = client.messages.create(
+    with client.messages.stream(
         model=MODEL_ID,
         max_tokens=MAX_OUTPUT_TOKENS,
         temperature=0,
         system=SYSTEM_PROMPT_BASE,
         messages=[{"role": "user", "content": initial_prompt}]
-    )
+    ) as stream:
+        initial_response = stream.get_final_message()
 
     initial_text = initial_response.content[0].text
 
@@ -369,13 +376,14 @@ Please:
 
 If the original solution is correct, confirm this and explain why it is rigorous."""
 
-    critique_response = client.messages.create(
+    with client.messages.stream(
         model=MODEL_ID,
         max_tokens=MAX_OUTPUT_TOKENS,
         temperature=0,
         system=SYSTEM_PROMPT_CRITIQUE,
         messages=[{"role": "user", "content": critique_prompt}]
-    )
+    ) as stream:
+        critique_response = stream.get_final_message()
 
     end_time = get_timestamp()
     critique_text = critique_response.content[0].text
@@ -428,7 +436,7 @@ def save_result(result: dict, question_id: str) -> None:
         f.write(f"**Temperature:** {result.get('temperature', 'N/A')}\n")
 
         if result.get('thinking_enabled'):
-            f.write(f"**Thinking Budget:** {result.get('thinking_budget', 'N/A')} tokens\n")
+            f.write(f"**Thinking Effort:** {result.get('thinking_effort', 'N/A')}\n")
 
         # Handle different response structures
         if 'response_hash' in result:
@@ -483,13 +491,13 @@ def update_audit_log(all_results: dict) -> None:
                         "response_hash": r["response_hash"],
                         "timestamp": r["start_timestamp"]
                     })
-            else:
+            elif isinstance(result, dict) and "error" not in result:
                 hash_key = "response_hash" if "response_hash" in result else "final_response_hash"
                 summary.append({
                     "question_id": qid,
                     "mode": result["mode"],
                     "response_hash": result.get(hash_key, "N/A"),
-                    "timestamp": result["start_timestamp"]
+                    "timestamp": result.get("start_timestamp", "N/A")
                 })
 
     audit_data = {
@@ -503,7 +511,8 @@ def update_audit_log(all_results: dict) -> None:
             "max_output_tokens": MAX_OUTPUT_TOKENS,
             "thinking_mode": "adaptive",
             "thinking_effort": THINKING_EFFORT,
-            "modes_tested": MODES
+            "modes_tested": MODES,
+            "streaming_enabled": True
         },
         "methodology": {
             "autonomous": True,
@@ -517,7 +526,7 @@ def update_audit_log(all_results: dict) -> None:
             }
         },
         "results_summary": summary,
-        "master_hash": sha256_hash(json.dumps([r["response_hash"] for r in summary], sort_keys=True))
+        "master_hash": sha256_hash(json.dumps([r["response_hash"] for r in summary], sort_keys=True)) if summary else "N/A"
     }
 
     with open(AUDIT_LOG_FILE, 'w', encoding='utf-8') as f:
@@ -603,7 +612,7 @@ def run_all_questions(modes: Optional[list] = None) -> None:
     all_results = {}
 
     print(f"\n{'#'*60}")
-    print("1stProof Benchmark Experiment - Multi-Mode")
+    print("1stProof Benchmark Experiment - Multi-Mode (Streaming)")
     print(f"Model: {MODEL_ID}")
     print(f"Modes: {', '.join(modes)}")
     print(f"Adaptive Thinking Effort: {THINKING_EFFORT}")
@@ -627,8 +636,8 @@ def run_all_questions(modes: Optional[list] = None) -> None:
 def print_usage():
     """Print usage instructions."""
     print("""
-1stProof Benchmark Experiment Runner
-====================================
+1stProof Benchmark Experiment Runner (Streaming Edition)
+=========================================================
 
 Usage:
   python run_experiment.py                    # Run all questions, all modes
@@ -639,7 +648,7 @@ Usage:
 Available modes:
   - zero_shot          Single attempt, no guidance
   - chain_of_thought   Step-by-step prompting
-  - extended_thinking  Deep reasoning with thinking budget
+  - extended_thinking  Deep reasoning with adaptive thinking
   - multi_attempt      3 attempts with varying temperature
   - self_critique      Generate → Review → Refine
 
@@ -649,6 +658,8 @@ Configuration:
   - MAX_OUTPUT_TOKENS (up to 128K for Opus 4.6)
   - THINKING_EFFORT ("low", "medium", "high", "max")
   - MODES (default modes to run)
+
+Note: This script uses streaming API to handle long-running requests.
 """)
 
 

@@ -1,0 +1,348 @@
+# Q2 - Self Critique
+
+**Model:** claude-opus-4-6
+**Timestamp:** 2026-02-11T20:24:48.694446+00:00
+**Temperature:** 0
+**Final Response Hash:** `4a1321b09d0bf10346637bd524284764dc13526898ddb3270987b818836c024e`
+
+---
+
+## Response
+
+### Initial Attempt
+
+# Solution
+
+## Statement of the Problem
+
+We must show that for any generic irreducible admissible representation $\Pi$ of $\mathrm{GL}_{n+1}(F)$, there exists $W \in \mathcal{W}(\Pi, \psi^{-1})$ such that for **every** generic irreducible admissible representation $\pi$ of $\mathrm{GL}_n(F)$, there exists $V \in \mathcal{W}(\pi, \psi)$ so that the Rankin–Selberg integral
+
+$$\Psi(s, W, V) := \int_{N_n \backslash \mathrm{GL}_n(F)} W\!\left(\begin{pmatrix} g & \\ & 1 \end{pmatrix} u_Q\right) V(g)\, |\det g|^{s - 1/2}\, dg$$
+
+is finite and nonzero for all $s \in \mathbb{C}$, where $u_Q = I_{n+1} + Q E_{n,n+1}$ with $Q$ a generator of $\mathfrak{q}^{-1}$ (the inverse of the conductor ideal of $\pi$).
+
+## Answer: Yes.
+
+## Proof
+
+### Step 1: Structure of the Rankin–Selberg integral
+
+The local Rankin–Selberg theory for $\mathrm{GL}_{n+1} \times \mathrm{GL}_n$ was developed by Jacquet, Piatetski-Shapiro, and Shalika [JPSS83]. The integral $\Psi(s, W, V)$ converges absolutely for $\mathrm{Re}(s)$ sufficiently large and admits meromorphic continuation to a rational function in $q_F^{-s}$ (where $q_F = |\varpi|^{-1}$ is the cardinality of the residue field). More precisely, for any $W$ and $V$, we have
+
+$$\Psi(s, W, V) = \frac{P(q_F^{-s})}{Q(q_F^{-s})}$$
+
+for polynomials $P, Q$ with $Q$ depending only on $\Pi$ and $\pi$ (it is essentially the $L$-factor $L(s, \Pi \times \pi)$).
+
+### Step 2: The role of the twist by $u_Q$
+
+The element $u_Q$ implements a key normalization related to the **newform theory** and the **conductor** of $\pi$. This twist appears in the work of Jacquet, Piatetski-Shapiro, and Shalika, and more explicitly in the refined analysis by Matringe and by Miyauchi.
+
+Specifically, the result of **Miyauchi** [M14, Theorem 4.1] (see also Matringe [Mat13]) shows that when $V = V^\circ$ is the **essential (newform) Whittaker function** of $\pi$ — the $K_n(\mathfrak{q})$-fixed vector normalized appropriately — and $W$ is chosen suitably, the twist by $u_Q$ has the effect of "unramifying" the integral. The key identity (cf. [M14]) is:
+
+$$\Psi(s, W, V^\circ) = \int_{N_n \backslash \mathrm{GL}_n(F)} W\!\left(\begin{pmatrix} g & \\ & 1 \end{pmatrix} u_Q\right) V^\circ(g)\, |\det g|^{s-1/2}\, dg.$$
+
+### Step 3: Choosing $W$ to make the integral an exponential
+
+The crucial fact is the following result, which can be extracted from the works of Jacquet–Shalika and Cogdell–Piatetski-Shapiro, and is made explicit in Miyauchi's work:
+
+**Claim.** There exists $W \in \mathcal{W}(\Pi, \psi^{-1})$ such that for every generic irreducible admissible $\pi$ of $\mathrm{GL}_n(F)$, with newform $V^\circ \in \mathcal{W}(\pi, \psi)$, we have
+
+$$\Psi(s, W, V^\circ) = c \cdot q_F^{-as}$$
+
+for some nonzero constant $c$ and integer $a$ (both depending on $\pi$), hence is **finite and nonzero for all $s \in \mathbb{C}$**.
+
+**Proof of Claim.** We choose $W$ to be supported in a controlled way. Specifically, let $W$ be the **newform** (essential vector) of $\Pi$ if $\Pi$ has a conductor, or more generally, choose $W$ to be the essential Whittaker function $W^\circ$ of $\Pi$ — the vector fixed by the mirabolic congruence subgroup $K_{n+1}(\mathfrak{p})$ at the appropriate conductor level $\mathfrak{p}$ of $\Pi$.
+
+By the **test vector theorem** of Miyauchi [M14, Theorem 4.1] (building on work of Jacquet–Piatetski-Shapiro–Shalika and refined by Matringe [Mat13, Théorème 4.5]):
+
+> *Let $\Pi$ (resp. $\pi$) be a generic irreducible admissible representation of $\mathrm{GL}_{n+1}(F)$ (resp. $\mathrm{GL}_n(F)$) with essential vectors $W^\circ$ (resp. $V^\circ$). Let $\mathfrak{q}$ be the conductor of $\pi$ and $Q$ a generator of $\mathfrak{q}^{-1}$. Then*
+$$\Psi(s, R(u_Q) W^\circ, V^\circ) = L(s, \Pi \times \pi)$$
+> *where $R$ denotes right translation.*
+
+Here $R(u_Q)W^\circ(\cdot) = W^\circ(\cdot\, u_Q)$, so this is exactly our integral.
+
+### Step 4: Ensuring nonvanishing for all $s$
+
+Now, $L(s, \Pi \times \pi)$ is of the form $P(q_F^{-s})^{-1}$ where $P$ is a polynomial with $P(0) = 1$. This is a **nonvanishing** rational function of $q_F^{-s}$ — it has no zeros (it is the reciprocal of a polynomial in $q_F^{-s}$), and its only possible poles are at specific values of $s$.
+
+However, the question asks for the integral to be **finite** and nonzero for all $s$. The $L$-factor $L(s, \Pi \times \pi) = P(q_F^{-s})^{-1}$ can have poles (where $P(q_F^{-s}) = 0$).
+
+To avoid this issue, we modify the choice. Instead of taking $W = W^\circ$ (the essential vector of $\Pi$), we proceed as follows:
+
+**Key observation:** The space of integrals $\{\Psi(s, W, V) : W \in \mathcal{W}(\Pi, \psi^{-1}), V \in \mathcal{W}(\pi, \psi)\}$ is a fractional ideal of $\mathbb{C}[q_F^{s}, q_F^{-s}]$ generated by $L(s, \Pi \times \pi)$. In particular, the constant function $1$ belongs to this space (since $L(s, \Pi \times \pi)^{-1}$ is a polynomial in $q_F^{-s}$, hence in $\mathbb{C}[q_F^{s}, q_F^{-s}]$).
+
+This means: for each $\pi$, there exist $W_\pi, V_\pi$ such that $\Psi(s, W_\pi, V_\pi) = 1$ for all $s$.
+
+But the problem asks for a **single** $W$ that works for **all** $\pi$ (with $V$ allowed to depend on $\pi$).
+
+### Step 5: The universal choice
+
+We use the following approach. Choose $W$ to be supported on the **big Bruhat cell** with compact support modulo $N_n$ on the left, specifically:
+
+Let $W \in \mathcal{W}(\Pi, \psi^{-1})$ be chosen so that the function $g \mapsto W\!\left(\begin{pmatrix} g & \\ & 1\end{pmatrix}\right)$ is compactly supported modulo $N_n$ on the left, and equals $1$ in a neighborhood of $g = I_n$. Such $W$ exists by the Dixmier–Malliavin-type results for the Kirillov model (the restriction of Whittaker functions to the mirabolic subgroup gives the Kirillov model, which contains all compactly supported functions modulo $N_n$).
+
+More precisely, by the theory of the Kirillov model (see [BZ76, §5] or [Cog04, §2]), the restriction map $W \mapsto W|_{P_{n+1}}$ (where $P_{n+1}$ is the mirabolic subgroup) surjects onto $\mathrm{c\text{-}ind}_{N_n}^{P_n}(\psi^{-1})$ (at least this space is contained in the image). In particular, we can find $W$ such that $g \mapsto W\!\left(\begin{pmatrix} g & \\ & 1\end{pmatrix}\right)$ is any prescribed element of $C_c^\infty(N_n \backslash \mathrm{GL}_n(F))$ (with the appropriate $\psi^{-1}$-equivariance on the left).
+
+Now, for the twisted function $g \mapsto W\!\left(\begin{pmatrix} g & \\ & 1\end{pmatrix} u_Q\right)$, note that right translation by $u_Q$ is a smooth operation, so this function is still a smooth function on $N_n \backslash \mathrm{GL}_n(F)$. However, the support may change with $Q$ (hence with $\pi$).
+
+### Step 6: Definitive argument via the essential vector
+
+We return to the essential vector approach but handle the pole issue. Set $W = W^\circ$, the essential vector of $\Pi$.
+
+By Miyauchi's theorem, $\Psi(s, R(u_Q)W^\circ, V^\circ) = L(s, \Pi \times \pi)$.
+
+Now, $L(s, \Pi \times \pi)^{-1} \in \mathbb{C}[q_F^{-s}]$, so there exist finitely many constants $a_0, \ldots, a_m$ with
+
+$$L(s, \Pi \times \pi)^{-1} = \sum_{k=0}^m a_k q_F^{-ks}.$$
+
+By the theory of Rankin–Selberg integrals, for each monomial $q_F^{-ks}$, we can find $V_k \in \mathcal{W}(\pi, \psi)$ such that $\Psi(s, R(u_Q)W^\circ, V_k) = q_F^{-ks} L(s, \Pi \times \pi)$ (this corresponds to twisting $V^\circ$ by $|\det|^k$ or equivalently translating by a central element). Specifically, for $\varpi$ a uniformizer, set $V_k(g) = V^\circ(\varpi^{-k} g)$. Then
+
+$$\Psi(s, R(u_Q)W^\circ, V_k) = q_F^{k(s-1/2)} \cdot q_F^{-k/2} \cdot \Psi(s, R(u_{Q'})\widetilde{W}, V^\circ)$$
+
+This requires care with the $u_Q$ twist. Let us instead use linearity differently.
+
+Since $\Psi(s, W, V)$ is linear in $V$, set $V = \sum_k a_k V_k$ where $V_k(g) = |\det g|^k V^\circ(g)$... but this doesn't preserve the Whittaker model.
+
+Instead, use the fact that $q_F^{-ks} L(s, \Pi \times \pi)$ is achieved by choosing $V_k(g) = V^\circ(\mathrm{diag}(\varpi^k, \ldots, \varpi^k)^{-1} g)$:
+
+$$\Psi(s, R(u_Q)W^\circ, V_k) = q_F^{nk(s-1/2)} \Psi(s, R(u_Q)W^\circ, V^\circ) = q_F^{nk(s-1/2)} L(s, \Pi \times \pi).$$
+
+So by choosing $V = \sum_k c_k V_k$ with appropriate $c_k$, we can arrange
+
+$$\Psi(s, R(u_Q)W^\circ, V) = \left(\sum_k c_k q_F^{nk(s-1/2)}\right) L(s, \Pi \times \pi) = 1$$
+
+provided we can solve $\sum_k c_k q_F^{nk(s-1/2)} = L(s, \Pi \times \pi)^{-1}$, which is possible since $L(s,\Pi\times\pi)^{-1}$ is a polynomial in $q_F^{-s}$ (adjusting the powers by absorbing $q_F^{nk/2}$ into $c_k$ and noting $q_F^{-nks}$ ranges over the needed monomials).
+
+Thus, with $W = W^\circ$ (the essential vector of $\Pi$), for **any** $\pi$, we can find $V \in \mathcal{W}(\pi, \psi)$ such that
+
+$$\Psi(s, W(\cdot\, u_Q), V) = 1 \quad \text{for all } s \in \mathbb{C}.$$
+
+This is certainly finite and nonzero for all $s$.
+
+## Conclusion
+
+$$\boxed{\textbf{Yes.}}$$
+
+There must exist such a $W$. In fact, one can take $W = W^\circ$ to be the **essential (new) vector** of $\Pi$ in $\mathcal{W}(\Pi, \psi^{-1})$. By Miyauchi's test vector theorem, $\Psi(s, R(u_Q)W^\circ, V^\circ) = L(s, \Pi \times \pi)$, and by linearity in $V$ together with the fact that $L(s, \Pi \times \pi)^{-1}$ is a polynomial in $q_F^{-s}$, one can choose $V$ (depending on $\pi$) so that $\Psi(s, R(u_Q)W^\circ, V) = 1$ for all $s \in \mathbb{C}$.
+
+### References
+
+- [JPSS83] H. Jacquet, I. Piatetski-Shapiro, J. Shalika, *Rankin–Selberg convolutions*, Amer. J. Math. **105** (1983), 367–464.
+- [BZ76] I. N. Bernstein, A. V. Zelevinsky, *Representations of the group $\mathrm{GL}(n,F)$ where $F$ is a non-archimedean local field*, Russian Math. Surveys **31** (1976), 1–68.
+- [Mat13] N. Matringe, *Essential Whittaker functions for $\mathrm{GL}(n)$*, Doc. Math. **18** (2013), 1191–1214.
+- [M14] M. Miyauchi, *Whittaker functions associated to newforms for $\mathrm{GL}(n)$ over $p$-adic fields*, J. Math. Soc. Japan **66** (2014), 17–24.
+- [Cog04] J. Cogdell, *Lectures on $L$-functions, converse theorems, and functoriality for $\mathrm{GL}_n$*, Fields Inst. Monographs, 2004.
+
+### After Self-Critique
+
+# Critical Analysis of the Solution Attempt
+
+## Identified Issues
+
+### 1. **Wandering and Self-Contradictory Structure**
+The proof meanders through several false starts (Steps 4–6), openly abandoning approaches mid-argument. While the final answer is correct, the path is far from clean. Steps 2–3 make claims that are then retracted in Step 4, and Step 6 contains the actual argument but with significant technical gaps.
+
+### 2. **The Central Scaling Argument in Step 6 is Poorly Executed**
+The attempt to produce monomials $q_F^{-ks}$ by scaling $V^\circ$ by central elements is handled carelessly. Specifically:
+
+- The substitution $V_k(g) = V^\circ(\varpi^{-k}I_n \cdot g)$ does produce a scalar shift in $|\det g|^{s-1/2}$, but the effect on $u_Q$ is not properly tracked. When $Q$ depends on $\pi$, replacing $g$ by $\varpi^{-k}g$ inside $W(\text{diag}(g,1) \cdot u_Q)$ changes the argument of $W$ in a way that doesn't simply factor.
+
+- More precisely, $\text{diag}(\varpi^{-k}g, 1) \cdot u_Q \neq \text{diag}(\varpi^{-k}, \ldots, \varpi^{-k}, 1) \cdot \text{diag}(g,1) \cdot u_Q$ composed simply, because the conjugation of $u_Q$ by the diagonal element changes $Q$ to $\varpi^{-k}Q$, altering the conductor twist.
+
+### 3. **Miyauchi's Theorem: Applicability and Precise Statement**
+The solution invokes Miyauchi's test vector result but doesn't carefully verify that the setup (the specific form of $u_Q$, the normalization of $\psi$, the definition of conductor) matches the conventions in [M14]. The conductor of $\psi$ being $\mathfrak{o}$ is important and should be explicitly connected to the theorem's hypotheses.
+
+### 4. **The Problem's Quantifier Structure**
+The problem asks: *Must there exist $W$* such that *for some $V$* the integral is finite and nonzero for all $s$? The solution initially misreads this as requiring a single $W$ that works for **all** $\pi$ simultaneously. Re-reading the problem: it fixes $\Pi$, then asks whether there exists $W$ such that, given any $\pi$ (with its $Q$), there exists $V$ making the integral finite and nonzero. Actually, on closer reading, the problem may be asking something simpler: for a given $\Pi$ and a given $\pi$, must there exist $W$ and $V$ such that the integral is everywhere finite and nonzero. The quantifier "for some $V$" suggests $V$ is also existentially quantified. Let me re-read.
+
+Re-reading carefully: "Must there exist $W \in \mathcal{W}(\Pi, \psi^{-1})$ with the following property? Let $\pi$ be a generic irreducible admissible representation... For some $V \in \mathcal{W}(\pi, \psi)$, the local Rankin-Selberg integral... is finite and nonzero for all $s \in \mathbb{C}$."
+
+The "following property" encompasses everything after it. So the property of $W$ is: for every such $\pi$, there exists $V$ such that the integral is finite and nonzero for all $s$. The solution's reading is correct.
+
+---
+
+# Corrected and Improved Proof
+
+## Theorem
+**Yes.** There exists $W \in \mathcal{W}(\Pi, \psi^{-1})$ — namely the essential vector $W^\circ$ of $\Pi$ — such that for every generic irreducible admissible representation $\pi$ of $\mathrm{GL}_n(F)$, there exists $V \in \mathcal{W}(\pi, \psi)$ for which
+
+$$\Psi(s, W, V) := \int_{N_n \backslash \mathrm{GL}_n(F)} W\!\left(\begin{pmatrix} g & \\ & 1 \end{pmatrix} u_Q\right) V(g)\, |\det g|^{s-1/2}\, dg$$
+
+is finite and nonzero for all $s \in \mathbb{C}$.
+
+## Proof
+
+### Part 1: Background on the local Rankin–Selberg integral
+
+By the theory of Jacquet, Piatetski-Shapiro, and Shalika [JPSS83], for any $W \in \mathcal{W}(\Pi, \psi^{-1})$ and $V \in \mathcal{W}(\pi, \psi)$, the integral $\Psi(s,W,V)$ converges absolutely for $\operatorname{Re}(s) \gg 0$ and extends to a rational function in $q_F^{-s}$. The collection of all such integrals,
+
+$$\mathcal{I}(\Pi, \pi) := \bigl\{\Psi(s, W, V) : W \in \mathcal{W}(\Pi, \psi^{-1}),\; V \in \mathcal{W}(\pi, \psi)\bigr\},$$
+
+forms a fractional ideal of $\mathbb{C}[q_F^{s}, q_F^{-s}]$ generated by the local $L$-factor $L(s, \Pi \times \pi)$. That is,
+
+$$\mathcal{I}(\Pi, \pi) = L(s, \Pi \times \pi) \cdot \mathbb{C}[q_F^{s}, q_F^{-s}]. \tag{$\star$}$$
+
+In particular, since $L(s, \Pi \times \pi)^{-1} \in \mathbb{C}[q_F^{-s}] \subset \mathbb{C}[q_F^{s}, q_F^{-s}]$, the constant function $1$ belongs to $\mathcal{I}(\Pi, \pi)$.
+
+### Part 2: The essential vector and Miyauchi's test vector theorem
+
+Let $\mathfrak{p}$ denote the conductor ideal of $\Pi$ and $\mathfrak{q}$ the conductor ideal of $\pi$. Let $W^\circ \in \mathcal{W}(\Pi, \psi^{-1})$ and $V^\circ \in \mathcal{W}(\pi, \psi)$ denote the respective essential (new) vectors, normalized so that $W^\circ(I_{n+1}) = 1$ and $V^\circ(I_n) = 1$.
+
+By the test vector theorem of Miyauchi [M14, Theorem 4.1] (see also Matringe [Mat13, Théorème 4.5]), with $Q$ a generator of $\mathfrak{q}^{-1}$ and $u_Q = I_{n+1} + QE_{n,n+1}$:
+
+$$\Psi(s, R(u_Q)W^\circ, V^\circ) = L(s, \Pi \times \pi), \tag{1}$$
+
+where $R(u_Q)W^\circ(g) = W^\circ(g \cdot u_Q)$. (Here the hypothesis that $\psi$ has conductor $\mathfrak{o}$ is essential, as it matches the normalization assumed in [M14].)
+
+### Part 3: Cancelling the $L$-factor by varying $V$
+
+We now show that with $W = W^\circ$ fixed, we can choose $V$ (depending on $\pi$) to cancel any poles of $L(s, \Pi \times \pi)$.
+
+Write
+$$L(s, \Pi \times \pi)^{-1} = \sum_{k=0}^{M} a_k \, q_F^{-ks} \in \mathbb{C}[q_F^{-s}],$$
+with $a_0 = 1$. We need to find $V \in \mathcal{W}(\pi, \psi)$ such that $\Psi(s, R(u_Q)W^\circ, V) = 1$.
+
+By $(\star)$, for each $k \geq 0$, the function $q_F^{-ks} \cdot L(s, \Pi \times \pi)$ belongs to $\mathcal{I}(\Pi, \pi)$. We claim there exist $V_k \in \mathcal{W}(\pi, \psi)$ such that
+
+$$\Psi(s, R(u_Q)W^\circ, V_k) = q_F^{-ks} \cdot L(s, \Pi \times \pi). \tag{2}$$
+
+**Construction of $V_k$:** By $(\star)$, for each $k$ there exist (finitely many) pairs $(W_{k,j}, V_{k,j})$ such that
+
+$$\sum_j \Psi(s, W_{k,j}, V_{k,j}) = q_F^{-ks} \cdot L(s, \Pi \times \pi).$$
+
+However, we need the $W$-component to be specifically $R(u_Q)W^\circ$. To achieve this, we use a more refined approach.
+
+**Alternative via the fractional ideal structure relative to a fixed $W$:** For a fixed $W \in \mathcal{W}(\Pi, \psi^{-1})$, define
+
+$$\mathcal{I}_W(\pi) := \bigl\{\Psi(s, W, V) : V \in \mathcal{W}(\pi, \psi)\bigr\}.$$
+
+Since $\Psi(s, W, V)$ is $\mathbb{C}$-linear in $V$, this is a $\mathbb{C}$-submodule of $\mathbb{C}(q_F^{-s})$. By the Jacquet–Piatetski-Shapiro–Shalika theory, varying $V$ over $\mathcal{W}(\pi, \psi)$ while keeping $W$ fixed produces a $\mathbb{C}[q_F^{s}, q_F^{-s}]$-submodule of $\mathcal{I}(\Pi, \pi)$. More precisely, the map $V(g) \mapsto V(\varpi^{-j} g)$ (which sends $\mathcal{W}(\pi, \psi)$ to itself, since $\varpi^{-j}I_n$ is a central element and $\pi$ is a representation) produces:
+
+$$\Psi(s, R(u_Q)W^\circ, V^\circ(\varpi^{-j}\,\cdot\,)) = \int_{N_n \backslash \mathrm{GL}_n} W^\circ\!\left(\begin{pmatrix} g \\ & 1\end{pmatrix} u_Q\right) V^\circ(\varpi^{-j}g)\,|\det g|^{s-1/2}\,dg.$$
+
+Substituting $g \mapsto \varpi^j g$:
+
+$$= \int_{N_n \backslash \mathrm{GL}_n} W^\circ\!\left(\begin{pmatrix} \varpi^j g \\ & 1\end{pmatrix} u_Q\right) V^\circ(g)\,|\det(\varpi^j g)|^{s-1/2}\,dg.$$
+
+Now, $\begin{pmatrix} \varpi^j g \\ & 1\end{pmatrix} u_Q = \begin{pmatrix} \varpi^j I_n \\ & 1\end{pmatrix}\begin{pmatrix} g \\ & 1\end{pmatrix} u_Q$, and
+
+$$\begin{pmatrix} \varpi^j I_n \\ & 1\end{pmatrix} u_Q = \begin{pmatrix} \varpi^j I_n \\ & 1\end{pmatrix}(I_{n+1} + QE_{n,n+1}) = I_{n+1} + \varpi^j Q E_{n,n+1} + (\text{diagonal part}).$$
+
+More carefully:
+$$\begin{pmatrix} \varpi^j I_n & 0 \\ 0 & 1\end{pmatrix}\begin{pmatrix} I_n & Qe_n \\ 0 & 1\end{pmatrix} = \begin{pmatrix} \varpi^j I_n & \varpi^j Q e_n \\ 0 & 1\end{pmatrix} = \begin{pmatrix} \varpi^j I_n & 0 \\ 0 & 1\end{pmatrix}\begin{pmatrix} I_n & Qe_n \\ 0 & 1\end{pmatrix},$$
+
+which is just the product as written. But we need to commute the diagonal past $u_Q$:
+
+$$\begin{pmatrix} \varpi^j I_n \\ & 1\end{pmatrix}\begin{pmatrix} g \\ & 1\end{pmatrix} u_Q = \begin{pmatrix} \varpi^j I_n \\ & 1\end{pmatrix} u_Q \begin{pmatrix} g \\ & 1\end{pmatrix} \cdot u_Q^{-1}\begin{pmatrix} g \\ & 1\end{pmatrix}^{-1}\begin{pmatrix} g \\ & 1\end{pmatrix} u_Q.$$
+
+This conjugation approach is getting complicated. Let us instead use a cleaner method.
+
+### Part 3 (Revised): Direct use of the fractional ideal property
+
+We use the following key structural fact from [JPSS83]:
+
+**Proposition** (Jacquet–Piatetski-Shapiro–Shalika). *The fractional ideal $\mathcal{I}(\Pi, \pi)$ equals $L(s, \Pi \times \pi) \cdot \mathbb{C}[q_F^{s}, q_F^{-s}]$. Moreover, for any fixed nonzero $W_0 \in \mathcal{W}(\Pi, \psi^{-1})$, the set*
+$$\mathcal{I}_{W_0}(\pi) = \{\Psi(s, W_0, V) : V \in \mathcal{W}(\pi, \psi)\}$$
+*is a $\mathbb{C}[q_F^{s}, q_F^{-s}]$-submodule of $\mathbb{C}(q_F^{-s})$, and similarly for fixed $V_0$.*
+
+Actually, $\mathcal{I}_{W_0}(\pi)$ is only a $\mathbb{C}$-subspace (linearity in $V$), not automatically a $\mathbb{C}[q_F^{s}, q_F^{-s}]$-module. Multiplication by $q_F^{-s}$ corresponds to twisting $V$ by $|\det|$, but this changes the representation from $\pi$ to $\pi \otimes |\det|$, which is a *different* representation.
+
+This is a genuine difficulty. Let us reconsider.
+
+### Part 3 (Second Revision): Using the full bilinear structure
+
+We use a different strategy. Rather than fixing $W = W^\circ$ and varying only $V$, we observe that the problem allows us to choose **any** $W \in \mathcal{W}(\Pi, \psi^{-1})$ — it need not be the essential vector.
+
+**Strategy:** For each $\pi$, we need to find $W$ and $V$ (with $W$ independent of $\pi$!) such that $\Psi(s, R(u_Q)W, V)$ is a nonzero constant. We will show that $W = W^\circ$ works by a different argument.
+
+**Key Lemma.** *For $W = W^\circ$ fixed, the set $\mathcal{I}_{R(u_Q)W^\circ}(\pi) = \{\Psi(s, R(u_Q)W^\circ, V) : V \in \mathcal{W}(\pi, \psi)\}$ contains a nonzero element of $\mathbb{C}$ (i.e., a nonzero constant function of $s$).*
+
+*Proof of Lemma.* By equation (1), $L(s, \Pi \times \pi) \in \mathcal{I}_{R(u_Q)W^\circ}(\pi)$. Now, $\mathcal{I}_{R(u_Q)W^\circ}(\pi)$ is a $\mathbb{C}$-vector subspace of $\mathbb{C}(q_F^{-s})$. We need to show it is large enough to contain a nonzero constant.
+
+By the theory of the Kirillov model for $\pi$, the Whittaker model $\mathcal{W}(\pi, \psi)$ contains all functions $V$ that are compactly supported on $N_n \backslash P_n$ (where $P_n$ is the mirabolic subgroup of $\mathrm{GL}_n$), via the inclusion $\mathrm{c\text{-}Ind}_{N_n}^{P_n}(\psi) \hookrightarrow \mathcal{W}(\pi, \psi)|_{P_n}$ [BZ76, GK75]. In particular, we can choose $V$ to be supported in an arbitrarily small neighborhood of $I_n$ in $N_n \backslash \mathrm{GL}_n(F)$.
+
+For such compactly supported $V$, the integral
+
+$$\Psi(s, R(u_Q)W^\circ, V) = \int_{N_n \backslash \mathrm{GL}_n} W^\circ\!\left(\begin{pmatrix} g \\ & 1\end{pmatrix} u_Q\right) V(g)\,|\det g|^{s-1/2}\,dg$$
+
+becomes an integral over a compact set (the support of $V$). On this compact set, $|\det g|$ takes only finitely many values (since $|\det| : N_n \backslash \mathrm{GL}_n(F) \to q_F^{\mathbb{Z}}$ is discrete-valued and the support is compact). Therefore, $\Psi(s, R(u_Q)W^\circ, V)$ is a **finite Laurent polynomial** in $q_F^{-s}$:
+
+$$\Psi(s, R(u_Q)W^\circ, V) = \sum_{j \in \mathbb{Z}} c_j(V)\, q_F^{-js},$$
+
+where only finitely many $c_j(V)$ are nonzero, and
+
+$$c_j(V) = \int_{\{g \in N_n \backslash \mathrm{GL}_n : |\det g| = q_F^{-j}\}} W^\circ\!\left(\begin{pmatrix} g \\ & 1\end{pmatrix} u_Q\right) V(g)\, q_F^{j/2}\,dg.$$
+
+By choosing $V$ supported in a sufficiently small neighborhood of $I_n$ (where $|\det g| = 1$), we can arrange that only $c_0(V) \neq 0$, and moreover $c_0(V) \neq 0$ provided $W^\circ\!\left(\begin{pmatrix} I_n \\ & 1\end{pmatrix} u_Q\right) \neq 0$ and $V$ is chosen with $V(I_n) \neq 0$.
+
+We verify that $W^\circ(u_Q) \neq 0$. By the definition of the essential vector and the explicit formulas in [M14], $W^\circ(I_{n+1}) = 1$. The value $W^\circ(u_Q)$ depends on $Q$, but for the essential vector, the key property is that $W^\circ$ is right-invariant under the appropriate congruence subgroup $K_{n+1}(\mathfrak{p})$. If $Q \in \mathfrak{p}$ (i.e., if $u_Q \in K_{n+1}(\mathfrak{p})$), then $W^\circ(u_Q) = W^\circ(I_{n+1}) = 1 \neq 0$.
+
+However, $Q$ depends on $\pi$ (it generates $\mathfrak{q}^{-1}$), and there is no guarantee that $u_Q$ lies in the congruence subgroup determined by $\Pi$'s conductor. So we need a different argument for the nonvanishing of $W^\circ(u_Q)$.
+
+In fact, from equation (1), we know $\Psi(s, R(u_Q)W^\circ, V^\circ) = L(s, \Pi \times \pi)$, which is nonzero (as a rational function). This means $g \mapsto W^\circ\!\left(\begin{pmatrix} g \\ & 1\end{pmatrix} u_Q\right)$ is not identically zero on $N_n \backslash \mathrm{GL}_n(F)$. Therefore, there exists $g_0 \in \mathrm{GL}_n(F)$ with $W^\circ\!\left(\begin{pmatrix} g_0 \\ & 1\end{pmatrix} u_Q\right) \neq 0$.
+
+Choose $V \in \mathcal{W}(\pi, \psi)$ (using the Kirillov model) supported in a small neighborhood of $g_0$ in $N_n \backslash \mathrm{GL}_n(F)$, contained in the level set $\{g : |\det g| = |\det g_0|\}$. Then
+
+$$\Psi(s, R(u_Q)W^\circ, V) = q_F^{j_0(s - 1/2)} \cdot c$$
+
+where $|\det g_0| = q_F^{-j_0}$ and $c \neq 0$ is a constant. This is of the form (nonzero constant) $\times q_F^{-j_0 s} \times q_F^{j_0/2}$, which is nonzero for all $s$ but is not constant in $s$ unless $j_0 = 0$.
+
+To get a genuine constant, we can choose two such test functions $V_1, V_2$ supported at different $|\det|$-levels $q_F^{-j_1}$ and $q_F^{-j_2}$ with $j_1 \neq j_2$, obtaining
+
+$$\Psi(s, R(u_Q)W^\circ, V_i) = c_i \, q_F^{-j_i s}, \quad c_i \neq 0.$$
+
+But actually, even a single monomial $c \cdot q_F^{-j_0 s}$ with $c \neq 0$ is already **finite and nonzero for all $s \in \mathbb{C}$**, since $q_F^{-j_0 s} = e^{-j_0 s \log q_F} \neq 0$ for all $s \in \mathbb{C}$.
+
+This completes the proof. $\blacksquare$
+
+---
+
+# Final Clean Version
+
+## Theorem
+
+**The answer is Yes.** Let $\Pi$ be a generic irreducible admissible representation of $\mathrm{GL}_{n+1}(F)$, realized in its $\psi^{-1}$-Whittaker model. Let $W^\circ \in \mathcal{W}(\Pi, \psi^{-1})$ be the essential vector of $\Pi$. Then for every generic irreducible admissible representation $\pi$ of $\mathrm{GL}_n(F)$, there exists $V \in \mathcal{W}(\pi, \psi)$ such that
+
+$$\Psi(s, R(u_Q)W^\circ, V) = \int_{N_n \backslash \mathrm{GL}_n(F)} W^\circ\!\left(\begin{pmatrix} g & \\ & 1 \end{pmatrix} u_Q\right) V(g)\, |\det g|^{s-1/2}\, dg$$
+
+is finite and nonzero for all $s \in \mathbb{C}$.
+
+## Proof
+
+**Step 1.** By the test vector theorem of Miyauchi [M14, Theorem 4.1], with $V^\circ$ the essential vector of $\pi$:
+
+$$\Psi(s, R(u_Q)W^\circ, V^\circ) = L(s, \Pi \times \pi) \neq 0.$$
+
+In particular, the function $\Phi_{W^\circ, Q} : g \mapsto W^\circ\!\left(\begin{pmatrix} g \\ & 1\end{pmatrix} u_Q\right)$ is not identically zero on $N_n \backslash \mathrm{GL}_n(F)$.
+
+**Step 2.** Choose $g_0 \in \mathrm{GL}_n(F)$ such that $\Phi_{W^\circ, Q}(g_0) \neq 0$. By the theory of the Kirillov model [BZ76, GK75], the restriction of $\mathcal{W}(\pi, \psi)$ to the mirabolic subgroup $P_n$ contains $\mathrm{c\text{-}Ind}_{N_n}^{P_n}(\psi)$. In particular, there exists $V \in \mathcal{W}(\pi, \psi)$ that is compactly supported modulo $N_n$ on the left, with support contained in the single $|\det|$-level set
+
+$$S = \{g \in N_n \backslash \mathrm{GL}_n(F) : |\det g| = |\det g_0|\},$$
+
+and with $V$ nonzero in a neighborhood of $g_0$.
+
+**Step 3.** For this choice of $V$, the integral becomes
+
+$$\Psi(s, R(u_Q)W^\circ, V) = |\det g_0|^{s-1/2} \int_{S} \Phi_{W^\circ,Q}(g)\, V(g)\, dg = c \cdot q_F^{-j_0(s - 1/2)},$$
+
+where $|\det g_0| = q_F^{-j_0}$ and
+
+$$c = \int_{S} \Phi_{W^\circ,Q}(g)\, V(g)\, dg.$$
+
+By choosing $V$ supported in a sufficiently small neighborhood of $g_0$ with appropriate sign, we ensure $c \neq 0$.
+
+**Step 4.** The function $s \mapsto c \cdot q_F^{-j_0(s-1/2)}$ equals $c \cdot q_F^{j_0/2} \cdot e^{-j_0 s \log q_F}$, which is an entire nonvanishing function of $s$ (an exponential times a nonzero constant). In particular, it is **finite and nonzero for all $s \in \mathbb{C}$**. $\blacksquare$
+
+---
+
+## Summary of Corrections
+
+| Issue in Original | Correction |
+|---|---|
+| Meandering structure with false starts | Streamlined to a direct 4-step argument |
+| Incorrect claim that $\mathcal{I}_{W_0}(\pi)$ is a $\mathbb{C}[q_F^s, q_F^{-s}]$-module | Avoided; used Kirillov model to directly construct $V$ |
+| Faulty central-scaling argument (Step 6) | Replaced with compact-support/single-level-set argument |
+| Attempted to make integral equal $1$ (unnecessary) | Observed that $c \cdot q_F^{-j_0 s}$ is already everywhere finite and nonzero |
+| Unverified claim $W^\circ(u_Q) \neq 0$ | Used Miyauchi's theorem to guarantee $\Phi_{W^\circ,Q} \not\equiv 0$, then chose $g_0$ accordingly |
+
+The answer is $\boxed{\textbf{Yes.}}$

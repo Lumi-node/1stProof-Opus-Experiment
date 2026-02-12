@@ -1,0 +1,437 @@
+{
+  "experiment_name": "1stProof Benchmark - Claude Opus 4.6 (Multi-Mode)",
+  "benchmark_source": "https://1stproof.org/",
+  "paper": "https://arxiv.org/abs/2602.05192",
+  "answers_release_date": "2026-02-13",
+  "experiment_date": "2026-02-11T23:37:07.111137+00:00",
+  "model_id": "claude-opus-4-6",
+  "configuration": {
+    "max_output_tokens": 32768,
+    "thinking_mode": "adaptive",
+    "thinking_effort": "max",
+    "modes_tested": [
+      "zero_shot",
+      "chain_of_thought",
+      "extended_thinking",
+      "multi_attempt",
+      "self_critique"
+    ],
+    "streaming_enabled": true
+  },
+  "methodology": {
+    "autonomous": true,
+    "human_intervention": false,
+    "modes": {
+      "zero_shot": "Single attempt, temperature=0, no special prompting",
+      "chain_of_thought": "Explicit step-by-step prompting",
+      "extended_thinking": "Claude's adaptive thinking mode with effort='max'",
+      "multi_attempt": "3 attempts with temperatures [0.3, 0.5, 0.7]",
+      "self_critique": "Generate → Review → Refine cycle"
+    }
+  },
+  "results_summary": [
+    {
+      "question_id": "Q1",
+      "mode": "zero_shot",
+      "response_hash": "34f9aeedbd85a123074178a24258d4230c6ee0df60e97b6c0d704cffe925f331",
+      "timestamp": "2026-02-11T19:39:41.000445+00:00"
+    },
+    {
+      "question_id": "Q1",
+      "mode": "chain_of_thought",
+      "response_hash": "2b7a1e35e960ffcb15c92008ca46a8b88949ef5ff5fbf5a0cee0937faf2af8bc",
+      "timestamp": "2026-02-11T19:40:49.507492+00:00"
+    },
+    {
+      "question_id": "Q1",
+      "mode": "extended_thinking",
+      "response_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "timestamp": "2026-02-11T19:43:18.841065+00:00"
+    },
+    {
+      "question_id": "Q1",
+      "mode": "multi_attempt_1",
+      "response_hash": "c65033dfd63fefa65ec142d67821156bba1ef56fcb4efadbfea02038e428a6bb",
+      "timestamp": "2026-02-11T19:51:03.023437+00:00"
+    },
+    {
+      "question_id": "Q1",
+      "mode": "multi_attempt_2",
+      "response_hash": "3c978983fee06585a30e58033257af27542ab5c3dc5aaab9316a32c22eeccfe5",
+      "timestamp": "2026-02-11T19:52:00.088997+00:00"
+    },
+    {
+      "question_id": "Q1",
+      "mode": "multi_attempt_3",
+      "response_hash": "34beb7c32adf16649eae60e963797d56b18adbd6e4fe7d8d41400dc17f4aa7d1",
+      "timestamp": "2026-02-11T19:53:05.937917+00:00"
+    },
+    {
+      "question_id": "Q1",
+      "mode": "self_critique",
+      "response_hash": "fe58deb55313bf022b86eda2d92c0328ed2e8f86b482329ffb1d3256b297086d",
+      "timestamp": "2026-02-11T19:54:10.312645+00:00"
+    },
+    {
+      "question_id": "Q2",
+      "mode": "zero_shot",
+      "response_hash": "59c42d46e542845e2ed18f8918afbe7125f36a45e4c8a0b6127bd7928f631544",
+      "timestamp": "2026-02-11T19:59:44.185113+00:00"
+    },
+    {
+      "question_id": "Q2",
+      "mode": "chain_of_thought",
+      "response_hash": "b6f7f112237b977770fe25e036dd24eeea8e211124eaafeb6f2d22e6d69e7d0d",
+      "timestamp": "2026-02-11T20:00:48.178510+00:00"
+    },
+    {
+      "question_id": "Q2",
+      "mode": "extended_thinking",
+      "response_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "timestamp": "2026-02-11T20:01:50.965063+00:00"
+    },
+    {
+      "question_id": "Q2",
+      "mode": "multi_attempt_1",
+      "response_hash": "8eb8c9d0a49fcc909fb24b72a4d31d60f749377b95c3b8a688f89ad87bc6cad0",
+      "timestamp": "2026-02-11T20:08:59.450069+00:00"
+    },
+    {
+      "question_id": "Q2",
+      "mode": "multi_attempt_2",
+      "response_hash": "66a8b20dce276d434659a771d529e93979e8a49d5da495d6fa78612df642248e",
+      "timestamp": "2026-02-11T20:12:02.325820+00:00"
+    },
+    {
+      "question_id": "Q2",
+      "mode": "multi_attempt_3",
+      "response_hash": "8d8845221bf9f18de09d96182e0a6ab9d03984d9b69d8b600f4642f2e09752b6",
+      "timestamp": "2026-02-11T20:19:40.843920+00:00"
+    },
+    {
+      "question_id": "Q2",
+      "mode": "self_critique",
+      "response_hash": "4a1321b09d0bf10346637bd524284764dc13526898ddb3270987b818836c024e",
+      "timestamp": "2026-02-11T20:24:48.694446+00:00"
+    },
+    {
+      "question_id": "Q3",
+      "mode": "zero_shot",
+      "response_hash": "10c3eaf1a1db6bf253a85d60bc6f302d1d1e9283cd2763a1487954be0e0fd1c5",
+      "timestamp": "2026-02-11T20:27:48.194745+00:00"
+    },
+    {
+      "question_id": "Q3",
+      "mode": "chain_of_thought",
+      "response_hash": "c25424d00e1f2de6419ed0f206c9e3ad0cba379956300f572354fcdde731777c",
+      "timestamp": "2026-02-11T20:28:44.360764+00:00"
+    },
+    {
+      "question_id": "Q3",
+      "mode": "extended_thinking",
+      "response_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "timestamp": "2026-02-11T20:29:42.732422+00:00"
+    },
+    {
+      "question_id": "Q3",
+      "mode": "multi_attempt_1",
+      "response_hash": "de2555d40c6a07f76117d881b2ae01f4a4a40f46b022ecdfa54acdf988afd123",
+      "timestamp": "2026-02-11T20:37:11.346000+00:00"
+    },
+    {
+      "question_id": "Q3",
+      "mode": "multi_attempt_2",
+      "response_hash": "5550b8cbb01e799f8ae9a5fa1d7ccfe2fee1e5e005a11c084dcd9da26f7984bc",
+      "timestamp": "2026-02-11T20:38:16.776970+00:00"
+    },
+    {
+      "question_id": "Q3",
+      "mode": "multi_attempt_3",
+      "response_hash": "fea81574af0ec758780ed290bafa318e21d16331efebdfcc8db82248c5c73221",
+      "timestamp": "2026-02-11T20:39:01.359870+00:00"
+    },
+    {
+      "question_id": "Q3",
+      "mode": "self_critique",
+      "response_hash": "db449f4145d77a592b03649adf04a1ac954117cc8ff7a0e779c9a7b11a5410e1",
+      "timestamp": "2026-02-11T20:41:00.657601+00:00"
+    },
+    {
+      "question_id": "Q4",
+      "mode": "zero_shot",
+      "response_hash": "51347ea42b6338b53ab81d72f27d72aaf548de13066cef21472bfce5a0b24ddc",
+      "timestamp": "2026-02-11T20:51:07.345647+00:00"
+    },
+    {
+      "question_id": "Q4",
+      "mode": "chain_of_thought",
+      "response_hash": "c13f05e5f8b90d9ce6b20eced6b0fd7c60003a1806a6e5549e02b795103a78fb",
+      "timestamp": "2026-02-11T20:51:28.245620+00:00"
+    },
+    {
+      "question_id": "Q4",
+      "mode": "extended_thinking",
+      "response_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "timestamp": "2026-02-11T20:51:50.208145+00:00"
+    },
+    {
+      "question_id": "Q4",
+      "mode": "multi_attempt_1",
+      "response_hash": "3024fe79da4360446cfd235bce9df3679544b8b49add56b4595f63f8063bd214",
+      "timestamp": "2026-02-11T20:58:16.410223+00:00"
+    },
+    {
+      "question_id": "Q4",
+      "mode": "multi_attempt_2",
+      "response_hash": "7b7fff2e0b17882a9fa657b431a7a6003023d97fab9a9247c304d2d23df0c81f",
+      "timestamp": "2026-02-11T20:58:38.646782+00:00"
+    },
+    {
+      "question_id": "Q4",
+      "mode": "multi_attempt_3",
+      "response_hash": "23087a7f0c9f2fd11538523037fb2fafaa84cd2f3ef5a31e23ff91dd166740e8",
+      "timestamp": "2026-02-11T20:59:01.307314+00:00"
+    },
+    {
+      "question_id": "Q4",
+      "mode": "self_critique",
+      "response_hash": "b310223d5c80d6342eff1f0185838be31641852f72789a686c8176fc572d1b7d",
+      "timestamp": "2026-02-11T20:59:21.661735+00:00"
+    },
+    {
+      "question_id": "Q5",
+      "mode": "zero_shot",
+      "response_hash": "0f4b39843175b42c8e413236d1f16ff7a6cd4324e94782b0f99fe9547f2a470e",
+      "timestamp": "2026-02-11T21:02:09.071927+00:00"
+    },
+    {
+      "question_id": "Q5",
+      "mode": "chain_of_thought",
+      "response_hash": "946e50b3287346daa46c3e5ee3d67e7d3bdc93e75cb6d00351e5364a3d379f29",
+      "timestamp": "2026-02-11T21:09:53.508579+00:00"
+    },
+    {
+      "question_id": "Q5",
+      "mode": "extended_thinking",
+      "response_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "timestamp": "2026-02-11T21:12:14.673027+00:00"
+    },
+    {
+      "question_id": "Q5",
+      "mode": "multi_attempt_1",
+      "response_hash": "d6230b4a9ab03240b5ce29dc311fd0b1c97f789fed3f66aca705f8ba5d2bb6a8",
+      "timestamp": "2026-02-11T21:20:05.882050+00:00"
+    },
+    {
+      "question_id": "Q5",
+      "mode": "multi_attempt_2",
+      "response_hash": "ee015902ebb58f4eff1a37debfa0b43b8b8ac5f0b7c026a77252120300ac775d",
+      "timestamp": "2026-02-11T21:27:55.120742+00:00"
+    },
+    {
+      "question_id": "Q5",
+      "mode": "multi_attempt_3",
+      "response_hash": "d10251d3238d803f22118d843f6a25b8ee5af15d792d8508285ee7b1ce0af145",
+      "timestamp": "2026-02-11T21:36:01.194298+00:00"
+    },
+    {
+      "question_id": "Q6",
+      "mode": "zero_shot",
+      "response_hash": "ba02c3ee2a70f0f7fa28505c24c35a59ee132c774eba348c9296f6b65b267850",
+      "timestamp": "2026-02-11T21:53:18.804711+00:00"
+    },
+    {
+      "question_id": "Q6",
+      "mode": "extended_thinking",
+      "response_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "timestamp": "2026-02-11T21:58:49.524278+00:00"
+    },
+    {
+      "question_id": "Q6",
+      "mode": "multi_attempt_1",
+      "response_hash": "c13521f5d26793c08f16077cdde5241fac59c14a4d00412069cd491fad6bfdeb",
+      "timestamp": "2026-02-11T22:06:29.341958+00:00"
+    },
+    {
+      "question_id": "Q6",
+      "mode": "multi_attempt_2",
+      "response_hash": "9cd8e64d8c79458f9f83a12a8408c679facbb661d9d399dc6ca4f16d2f8bc710",
+      "timestamp": "2026-02-11T22:14:42.077693+00:00"
+    },
+    {
+      "question_id": "Q6",
+      "mode": "multi_attempt_3",
+      "response_hash": "96eb64bbadda19ec0a4bcdf502429175e2fb1eb3b08aea599498c9efd3824bf2",
+      "timestamp": "2026-02-11T22:15:35.262968+00:00"
+    },
+    {
+      "question_id": "Q6",
+      "mode": "self_critique",
+      "response_hash": "cfdaf98c0a4d04bb32728266e5aee192c7c705154e3d1c43d58c491e07adfe6c",
+      "timestamp": "2026-02-11T22:15:58.641322+00:00"
+    },
+    {
+      "question_id": "Q7",
+      "mode": "zero_shot",
+      "response_hash": "5193ecc0cb7aac2abc4d5fe2e4d4ab78be1f31ab1162d856b8c91dc6872c924f",
+      "timestamp": "2026-02-11T22:33:02.774271+00:00"
+    },
+    {
+      "question_id": "Q7",
+      "mode": "chain_of_thought",
+      "response_hash": "5fb4e0b3db3bf578d6bb058c06c898c88e436b09aaa7ee981e3bcb2f4b9708b6",
+      "timestamp": "2026-02-11T22:33:35.575598+00:00"
+    },
+    {
+      "question_id": "Q7",
+      "mode": "extended_thinking",
+      "response_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "timestamp": "2026-02-11T22:35:26.702222+00:00"
+    },
+    {
+      "question_id": "Q7",
+      "mode": "multi_attempt_1",
+      "response_hash": "1d52d5522ed49c4946d0636a5abd4412cbb0b0f80093c74c36ab9a464345d2a6",
+      "timestamp": "2026-02-11T22:43:29.146843+00:00"
+    },
+    {
+      "question_id": "Q7",
+      "mode": "multi_attempt_2",
+      "response_hash": "df06e748b0c12a0b2147b8aa114d6bed8a9dbc49b8d70f15b98c47d44a5e1de5",
+      "timestamp": "2026-02-11T22:44:00.712328+00:00"
+    },
+    {
+      "question_id": "Q7",
+      "mode": "multi_attempt_3",
+      "response_hash": "641676e25fcfeb3d9030542e013b62b8cd6e193f9d769b8a2bf46b5ec474f081",
+      "timestamp": "2026-02-11T22:44:41.255146+00:00"
+    },
+    {
+      "question_id": "Q7",
+      "mode": "self_critique",
+      "response_hash": "10cbb89b2be269c6c4e350dd7e27b1cf35a807d1302af755230f3f0799c9f84f",
+      "timestamp": "2026-02-11T22:45:09.535204+00:00"
+    },
+    {
+      "question_id": "Q8",
+      "mode": "zero_shot",
+      "response_hash": "6310c2e85d37940714301a5ccdaad81c63181f2caa78efc64133420c7e9dceaf",
+      "timestamp": "2026-02-11T22:47:04.114776+00:00"
+    },
+    {
+      "question_id": "Q8",
+      "mode": "chain_of_thought",
+      "response_hash": "78d270bf89a9f1ffe199e1412d480a52dcd10704872b01da54f20b27aae0dcca",
+      "timestamp": "2026-02-11T22:47:32.935518+00:00"
+    },
+    {
+      "question_id": "Q8",
+      "mode": "extended_thinking",
+      "response_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "timestamp": "2026-02-11T22:48:26.062629+00:00"
+    },
+    {
+      "question_id": "Q8",
+      "mode": "multi_attempt_1",
+      "response_hash": "7deaf3e224c4f967b0cf270948e02c7c0103eb61189bea243bc14f60b29f0c1a",
+      "timestamp": "2026-02-11T22:56:26.179781+00:00"
+    },
+    {
+      "question_id": "Q8",
+      "mode": "multi_attempt_2",
+      "response_hash": "5a3b5bba6ccf4525a0b5586d6d5d23f7af9898bc16fd85659263308711a71d61",
+      "timestamp": "2026-02-11T22:56:53.896761+00:00"
+    },
+    {
+      "question_id": "Q8",
+      "mode": "multi_attempt_3",
+      "response_hash": "848ebd8afdbd8b504d78e626a375a533622ec214a1466d075cea77c38080eaa9",
+      "timestamp": "2026-02-11T22:57:22.890840+00:00"
+    },
+    {
+      "question_id": "Q8",
+      "mode": "self_critique",
+      "response_hash": "50dab5add873967472ef7408777ba57aa9e2b3d8e7aec4ffaea7ae0c3276a988",
+      "timestamp": "2026-02-11T22:58:02.527946+00:00"
+    },
+    {
+      "question_id": "Q9",
+      "mode": "zero_shot",
+      "response_hash": "8594547cd8b0d93981f21192dc2dc007765bce01a7c6fb066a44b7980dba5f93",
+      "timestamp": "2026-02-11T22:59:35.964335+00:00"
+    },
+    {
+      "question_id": "Q9",
+      "mode": "chain_of_thought",
+      "response_hash": "5730fe6cc5f81f83f810c0a1e67c48595bc265cf856395d789d160b6de9c48b4",
+      "timestamp": "2026-02-11T23:00:27.080745+00:00"
+    },
+    {
+      "question_id": "Q9",
+      "mode": "multi_attempt_1",
+      "response_hash": "b125f79df3c57434185852e181325a2a4b1cc1759552bc832ad0e0a838b25112",
+      "timestamp": "2026-02-11T23:08:39.470367+00:00"
+    },
+    {
+      "question_id": "Q9",
+      "mode": "multi_attempt_2",
+      "response_hash": "97b7fcd49d70e2bd89ef0db66509bd8db912b35b664d201e1e49435f5f7d67dc",
+      "timestamp": "2026-02-11T23:09:50.410161+00:00"
+    },
+    {
+      "question_id": "Q9",
+      "mode": "multi_attempt_3",
+      "response_hash": "9256b2872134e191b99c18b26d39ff9853ebc3dfac720c83d67b715c45c578b7",
+      "timestamp": "2026-02-11T23:10:42.840532+00:00"
+    },
+    {
+      "question_id": "Q9",
+      "mode": "self_critique",
+      "response_hash": "bc264673244f47689cde77cb7d8dccd59aa7953b3f1da7905aaeee841dc6957e",
+      "timestamp": "2026-02-11T23:11:45.992648+00:00"
+    },
+    {
+      "question_id": "Q10",
+      "mode": "zero_shot",
+      "response_hash": "b31a3d342ae1b0af4cd10d5542393aa0813b63871d9f63153120e55525aab023",
+      "timestamp": "2026-02-11T23:14:03.512125+00:00"
+    },
+    {
+      "question_id": "Q10",
+      "mode": "chain_of_thought",
+      "response_hash": "84be124359750572bfa54ef6fe1d3a7a104d36477400837181da08307842839f",
+      "timestamp": "2026-02-11T23:15:50.835073+00:00"
+    },
+    {
+      "question_id": "Q10",
+      "mode": "extended_thinking",
+      "response_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "timestamp": "2026-02-11T23:17:30.503644+00:00"
+    },
+    {
+      "question_id": "Q10",
+      "mode": "multi_attempt_1",
+      "response_hash": "e55ca72445aee8128ce11fa2d8c6dca38bb749d61a66ddeb98eed1c4869a4148",
+      "timestamp": "2026-02-11T23:26:00.083619+00:00"
+    },
+    {
+      "question_id": "Q10",
+      "mode": "multi_attempt_2",
+      "response_hash": "f8b9e8e7f0b23a3c82af985286bea12cda87a558521102e7d76684dccf684f40",
+      "timestamp": "2026-02-11T23:28:03.718041+00:00"
+    },
+    {
+      "question_id": "Q10",
+      "mode": "multi_attempt_3",
+      "response_hash": "a6c02911b8c9d295bf652df8d96339205dbb7e1cbf145c157e476ed8a531a6e9",
+      "timestamp": "2026-02-11T23:29:53.474333+00:00"
+    },
+    {
+      "question_id": "Q10",
+      "mode": "self_critique",
+      "response_hash": "526c180506910debb92f538e3983824982aa69a77e19358aea32317e5977bc77",
+      "timestamp": "2026-02-11T23:32:36.465411+00:00"
+    }
+  ],
+  "master_hash": "7dfea8013b5943c9de342c8c3b4287e9a1e6b86ea5aaec5ee95ded1e2641f5b1"
+}
