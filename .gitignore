@@ -24,4 +24,18 @@ Thumbs.db
 
 # Temp files
 *.tmp
+
+# LaTeX build artifacts
+*.aux
 *.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+
+# Mac OS
+__MACOSX/
+._*

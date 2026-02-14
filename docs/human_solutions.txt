@@ -1,0 +1,50 @@
+I now have all the human solutions from the PDF. Let me create the human solution summary files for each question. I have comprehensive information:
+
+Q1 (Hairer) - Φ⁴₃ quasi-shift invariance
+
+Answer: FALSE - μ and T*ψμ are mutually singular
+Key insight: For any smooth ψ ≠ 0, the measures are mutually singular
+Proof uses regularity structures, Wick products, diverging constants
+Q2 (Nelson) - Rankin-Selberg local zeta integrals
+
+Answer: YES (Theorem 1 exists)
+Key: Constructs W ∈ W(Π, ψ⁻¹) independent of π
+Uses Godement-Jacquet functional, newvector theory
+Q3 (Williams) - Markov chain on Sₙ(λ)
+
+Answer: YES via interpolation t-Push TASEP
+Authors: Houcine Ben Dali and Lauren Williams
+Key: Defines pₖ, qₖ probabilities using signed two-line queues
+Q4 (Srivastava) - Finite Free Stam Inequality
+
+Answer: TRUE
+Authors: Jorge Garza Vargas, Nikhil Srivastava, Zack Stier
+Key: Uses Jacobian of finite free convolution, Blachman's approach, hyperbolic polynomials
+Q5 (Blumberg) - O-slice filtration characterization
+
+Answer: Theorem 2.7 - characterizes O-slice connectivity via geometric fixed points
+Joint work with Mike Hill and Tyler Lawson
+Key: E ∈ τ≥n^O iff [H : χ^O(H)] · gconn(E)(H) ≥ n
+Q6 (Spielman) - ε-light sets existence
+
+Answer: YES with constant c = 1/42
+Key: Greedy construction using leverage scores, barrier functions
+Lemma 0.1: For every weighted graph, |S| ≥ εn/42 with εL ≻ Lₛ
+Q7 (Weinberger) - Uniform lattice with 2-torsion
+
+Answer: NO (counterexample exists)
+Authors: Sylvain Cappell, S. Weinberger, and M. Yan
+Key: Uses Fowler's theorem extension to 2-torsion case
+Q8 (Abouzaid) - Polyhedral Lagrangian smoothing
+
+Answer: YES (Proposition 1)
+Key: Conormal fibration dual to K with smoothing functions, local-to-global gluing via graphical Lagrangians
+Q9 (Kileel) - Algebraic relations on tensors
+
+Answer: YES - 5×5 minors of 3n×27n³ flattenings
+Authors: Daniel Miao, Gilad Lerman, Joe Kileel
+Key: Tucker tensor decomposition showing λ is rank-1 off diagonal
+Q10 (Kolda) - PCG for tensor decomposition
+
+Answer: PCG with diagonal preconditioner
+Solution: Eigendecomposition K = UDU^T transformation reduces complexity to O(qn² + qr² + qnrp) versus O(qn²r² + n³r³) for direct methods, avoiding explicit formation of large Kronecker products

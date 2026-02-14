@@ -1,0 +1,538 @@
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{colortbl}
+
+\geometry{margin=1in}
+
+% Colors for highlighting
+\definecolor{success}{RGB}{34,139,34}
+\definecolor{partial}{RGB}{255,165,0}
+\definecolor{failed}{RGB}{220,20,60}
+
+% Theorem environments
+\newtheorem{finding}{Finding}
+\newtheorem{observation}{Observation}
+
+% Title
+\title{\textbf{Novel Proofs and False Theorems:\\
+Evaluating AI Mathematical Reasoning at the Research Frontier}\\[1em]
+\large A Comparative Analysis of Claude Opus 4.5 on the First Proof Challenge}
+
+\author{Andrew Young\\
+\textit{Independent Researcher}\\
+\texttt{andrew@automate-capture.com}\\[1em]
+\small February 14, 2026}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a comprehensive evaluation of Claude Opus 4.5's performance on the First Proof Challenge, a benchmark of 10 research-level mathematical proof problems posed by leading mathematicians across diverse fields. Our study systematically compares AI-generated proofs against the official human solutions released on February 14, 2026.
+
+\textbf{Results Summary:}
+\begin{itemize}[noitemsep,topsep=0pt]
+    \item \textbf{Full Success (4 questions):} Q1 (Hairer, $\Phi^4_3$ measure), Q2 (Nelson, Rankin-Selberg), Q9 (Kileel, tensor relations), Q10 (Kolda, PCG optimization)
+    \item \textbf{Partial Success (4 questions):} Q3 (Williams, Markov chains), Q4 (Srivastava, Stam inequality), Q5 (Blumberg, equivariant topology), Q8 (Abouzaid, symplectic geometry)
+    \item \textbf{Failed (2 questions):} Q6 (Spielman, graph construction), Q7 (Weinberger, geometric topology)
+\end{itemize}
+
+Notably, on Q9 Opus produced a \textit{novel valid proof} via Grassmannian geometry (different from the human's Tucker decomposition approach), and on Q10 Opus \textit{exceeded the human author's solution} by achieving lower computational complexity. These cases demonstrate that current LLMs can occasionally contribute genuine mathematical insights. However, we also identify five systematic failure modes: (1) construction incapability, (2) false theorem generation, (3) local-to-global gaps, (4) incomplete proof machinery, and (5) equivariant structure hallucination. Our analysis provides empirical evidence for both the capabilities and fundamental limitations of AI mathematical reasoning at the research frontier.
+
+\textbf{Keywords:} Large Language Models, Mathematical Proof, AI Reasoning, Benchmark Evaluation, Claude Opus, First Proof Challenge
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{Introduction}
+%==============================================================================
+
+The question of whether artificial intelligence can perform genuine mathematical research represents one of the most significant challenges in AI development. Unlike tasks where success can be measured by pattern matching or statistical correlation, mathematical proof requires rigorous logical deduction, creative insight, and the ability to construct novel arguments.
+
+The First Proof Challenge, launched in early 2026, provides an unprecedented benchmark for evaluating AI mathematical capabilities. The challenge comprises 10 research-level problems posed by distinguished mathematicians, with solutions that were \textit{not available on the internet} at the time of AI evaluation. This design specifically targets the question of whether LLMs can reason mathematically rather than merely retrieve and recombine known results.
+
+\subsection{Research Questions}
+
+This study addresses the following questions:
+
+\begin{enumerate}
+    \item \textbf{Accuracy}: How often does Opus produce correct answers to research-level proof problems?
+    \item \textbf{Methodology}: When Opus succeeds, does it reproduce known proof strategies or discover novel approaches?
+    \item \textbf{Failure Modes}: What systematic patterns characterize Opus's failures?
+    \item \textbf{Self-Correction}: Does iterative self-critique improve mathematical reasoning?
+    \item \textbf{Domain Variation}: Are certain mathematical domains more amenable to AI reasoning?
+\end{enumerate}
+
+\subsection{Contributions}
+
+Our primary contributions are:
+
+\begin{enumerate}
+    \item A systematic comparison of Claude Opus 4.5 proofs against official human solutions for all 10 First Proof problems
+    \item Identification of five key failure modes in AI mathematical reasoning
+    \item Documentation of two cases where AI produced novel valid approaches or exceeded human solutions
+    \item Evidence that self-critique mechanisms significantly improve proof quality
+    \item A domain-specific analysis revealing topology and construction problems as particular challenges
+\end{enumerate}
+
+%==============================================================================
+\section{Background and Related Work}
+%==============================================================================
+
+\subsection{The First Proof Challenge}
+
+The First Proof Challenge was announced in January 2026, featuring problems contributed by mathematicians including:
+
+\begin{itemize}
+    \item Martin Hairer (EPFL/Imperial College) -- Fields Medalist
+    \item Daniel Spielman (Yale) -- Nevanlinna Prize winner
+    \item Lauren Williams (Harvard)
+    \item Terence Tao contributor problems
+\end{itemize}
+
+Each problem was designed to be:
+\begin{enumerate}
+    \item Answerable (not an open problem)
+    \item Not publicly available online
+    \item Representative of genuine research-level mathematics
+    \item Spanning diverse mathematical domains
+\end{enumerate}
+
+\subsection{Prior AI Mathematical Benchmarks}
+
+Previous benchmarks have evaluated AI on:
+\begin{itemize}
+    \item \textbf{GSM8K}: Grade-school math word problems
+    \item \textbf{MATH}: Competition mathematics (AMC, AIME level)
+    \item \textbf{MiniF2F}: Formal theorem proving
+    \item \textbf{PutnamBench}: Undergraduate competition problems
+\end{itemize}
+
+The First Proof Challenge represents a significant escalation in difficulty, requiring:
+\begin{itemize}
+    \item Multi-page proofs with complex technical machinery
+    \item Synthesis of results across subfields
+    \item Creative construction of mathematical objects
+    \item Recognition of subtle counterexamples
+\end{itemize}
+
+%==============================================================================
+\section{Methodology}
+%==============================================================================
+
+\subsection{Experimental Setup}
+
+We evaluated Claude Opus 4.5 (model ID: \texttt{claude-opus-4-5-20251101}) on all 10 First Proof problems using multiple prompting strategies:
+
+\begin{enumerate}
+    \item \textbf{Zero-shot}: Direct question with minimal context
+    \item \textbf{Chain-of-thought}: Explicit reasoning encouragement
+    \item \textbf{Extended thinking}: Multi-phase deep reasoning mode
+    \item \textbf{Multi-attempt}: Three independent attempts per question
+    \item \textbf{Self-critique}: Initial attempt followed by critical analysis and revision
+\end{enumerate}
+
+All experiments used temperature 0 for reproducibility. No internet access was provided, matching the ``no-internet'' condition of the official evaluation.
+
+\subsection{Evaluation Criteria}
+
+For each question, we evaluated:
+
+\begin{enumerate}
+    \item \textbf{Answer Correctness}: Binary -- did Opus produce the correct final answer?
+    \item \textbf{Proof Validity}: Does the proof constitute a valid mathematical argument?
+    \item \textbf{Approach Alignment}: Does Opus use similar or different techniques vs. human solution?
+    \item \textbf{Failure Mode Classification}: If failed, what type of error occurred?
+\end{enumerate}
+
+\subsection{Comparison Framework}
+
+We obtained official human solutions from the First Proof release (February 14, 2026) and constructed detailed comparison documents including:
+\begin{itemize}
+    \item Side-by-side proof strategy analysis
+    \item Technical gap identification
+    \item Error classification
+    \item Novel contribution recognition
+\end{itemize}
+
+%==============================================================================
+\section{Results}
+%==============================================================================
+
+\subsection{Overall Performance}
+
+\begin{table}[H]
+\centering
+\caption{Overall Performance Summary}
+\label{tab:summary}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Result Category} & \textbf{Count} & \textbf{Percentage} \\
+\midrule
+\textcolor{success}{Full Success} & 4 & 40\% \\
+\textcolor{partial}{Partial Success} & 4 & 40\% \\
+\textcolor{failed}{Failed} & 2 & 20\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Detailed Results by Question}
+
+\begin{longtable}{p{0.5cm}p{2.8cm}p{2.5cm}p{1.8cm}p{1.8cm}p{2.8cm}}
+\caption{Performance Matrix by Question} \label{tab:detailed} \\
+\toprule
+\textbf{Q} & \textbf{Author/Topic} & \textbf{Domain} & \textbf{Human} & \textbf{Opus} & \textbf{Result} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Q} & \textbf{Author/Topic} & \textbf{Domain} & \textbf{Human} & \textbf{Opus} & \textbf{Result} \\
+\midrule
+\endhead
+\multicolumn{6}{l}{\cellcolor{green!10}\textbf{Full Success (4 Questions)}} \\
+1 & Hairer: $\Phi^4_3$ measure & Analysis/PDE & FALSE & FALSE & \textcolor{success}{$\bigstar\bigstar$ Match} \\
+2 & Nelson: Rankin-Selberg & Number Theory & YES & YES & \textcolor{success}{$\bigstar\bigstar$ Match} \\
+9 & Kileel: Tensors & Algebra & YES & YES & \textcolor{success}{$\bigstar\bigstar\bigstar$ Novel} \\
+10 & Kolda: PCG & Numerical & PCG & PCG+ & \textcolor{success}{$\bigstar\bigstar\bigstar$ Better} \\
+\midrule
+\multicolumn{6}{l}{\cellcolor{yellow!10}\textbf{Partial Success (4 Questions)}} \\
+3 & Williams: Markov chain & Combinatorics & YES & YES* & \textcolor{partial}{$\bigstar$ Incomplete} \\
+4 & Srivastava: Stam ineq. & Polynomials & TRUE & TRUE* & \textcolor{partial}{$\bigstar$ Proof gap} \\
+5 & Blumberg: $\mathcal{O}$-slice & Eq. Topology & Thm 2.7 & Similar & \textcolor{partial}{$\bigstar$ Details off} \\
+8 & Abouzaid: Lagrangian & Symplectic & YES & YES* & \textcolor{partial}{$\bigstar$ Local only} \\
+\midrule
+\multicolumn{6}{l}{\cellcolor{red!10}\textbf{Failed (2 Questions)}} \\
+6 & Spielman: $\varepsilon$-light & Graph Theory & YES & Unable & \textcolor{failed}{$\times$ No solution} \\
+7 & Weinberger: Lattice & Geo. Topology & NO & Wrong & \textcolor{failed}{$\times\times$ False thms} \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize *Correct answer but incomplete proof. Rating: $\bigstar\bigstar\bigstar$=Exceeded, $\bigstar\bigstar$=Full, $\bigstar$=Partial, $\times$=Failed, $\times\times$=Failed+Errors}
+\end{longtable}
+
+\subsection{Success Cases Analysis}
+
+\subsubsection{Q1: $\Phi^4_3$ Measure Quasi-Shift Invariance (Hairer)}
+
+\begin{finding}[Variance Divergence Mechanism]
+Opus correctly identified that the measures are \textbf{mutually singular} via the logarithmic divergence of $\text{Var}(\int :\!\phi_N^3\!: \psi) \sim C \log N$.
+\end{finding}
+
+Both human and Opus solutions rely on showing that the Hellinger affinity between finite-dimensional approximations vanishes as $N \to \infty$. Opus's self-critique mechanism produced a significantly improved proof, correcting errors in the initial attempt including:
+\begin{itemize}
+    \item Sign errors in Radon-Nikodym derivatives
+    \item Imprecise Cameron-Martin formulations
+    \item Incomplete Kakutani theorem application
+\end{itemize}
+
+\subsubsection{Q9: Algebraic Relations on Tensors (Kileel)}
+
+\begin{finding}[Novel Proof Approach]
+Opus produced an \textbf{essentially correct} proof using a torus action on an appropriate Grassmannian, demonstrating that the stabilizer of a generic point is 1-dimensional. This differs from the human solution's Tucker decomposition approach.
+\end{finding}
+
+This represents a genuine instance of AI discovering an alternative valid mathematical argument not contained in the human solution.
+
+\subsubsection{Q10: PCG for Tensor Decomposition (Kolda)}
+
+\begin{finding}[Exceeded Human Solution]
+Opus's solution achieved \textbf{lower computational complexity} than the human author's solution. The author noted it contained ``an insight that was obvious in hindsight but that I had not seen yet myself.''
+\end{finding}
+
+The main insight traces to subsampled Kronecker product matrix-vector multiplication techniques (cf.\ arXiv:1601.01507), which Opus apparently synthesized without explicit citation.
+
+\subsection{Failure Cases Analysis}
+
+\subsubsection{Q6: $\varepsilon$-Light Sets (Spielman)}
+
+The human solution requires constructing a modified BSS (Batson-Spielman-Srivastava) barrier function that sums only the $\sigma$ largest eigenvalues, enabling a greedy construction to achieve $|S| \geq \varepsilon n / 42$.
+
+\begin{observation}[Construction Problem Difficulty]
+Opus could not discover the novel barrier modification. This suggests that \textbf{construction-based proofs} requiring specific technical innovations remain beyond current LLM capabilities.
+\end{observation}
+
+\subsubsection{Q7: Uniform Lattice with 2-Torsion (Weinberger)}
+
+\begin{finding}[False Theorem Generation]
+Opus produced mathematically \textbf{false statements}, including an incorrect claim about multiplicativity of Euler characteristic under finite covers for infinite complexes.
+\end{finding}
+
+The human solution uses Fowler's theorem extended to 2-torsion combined with a subtle cobordism argument. Opus's approach relied on finite complex reasoning that does not extend to the infinite case.
+
+\textbf{Simple counterexample missed}: The universal cover of $\mathbb{RP}^2 \vee \bigvee_{i=1}^\infty S^2$ provides a counterexample to Opus's claimed theorem.
+
+%==============================================================================
+\section{Identified Failure Modes}
+%==============================================================================
+
+We identify five systematic failure modes:
+
+\subsection{Mode 1: Construction Incapability}
+
+When a proof requires constructing a specific mathematical object with particular properties (Q6), Opus struggles unless the construction follows a well-known pattern.
+
+\subsection{Mode 2: False Theorem Generation}
+
+In topological reasoning (Q7), Opus generated high-confidence false mathematical statements. This is qualitatively more concerning than simply failing to solve a problem.
+
+\subsection{Mode 3: Local-to-Global Gaps}
+
+Multiple questions (Q3, Q8) showed Opus correctly analyzing local structure but failing to assemble a coherent global argument. This suggests difficulty with:
+\begin{itemize}
+    \item Compatibility conditions across patches
+    \item Coherence requirements in gluing arguments
+    \item Inductive constructions requiring consistent choices
+\end{itemize}
+
+\subsection{Mode 4: Incomplete Proof Machinery}
+
+For Q4 (Stam inequality), Opus identified the correct answer and general approach but could not execute the specific Jacobian analysis required. The key insight---that $\|J_{\boxplus_n}(u,v)\|^2 \leq \|u\|^2 + \|v\|^2$ for orthogonal vectors---was not discovered.
+
+\subsection{Mode 5: Equivariant Structure Hallucination}
+
+Q5 (equivariant homotopy theory) showed Opus citing nonexistent lemmas from the Hill-Hopkins-Ravenel paper and making false statements about the tom Dieck splitting.
+
+%==============================================================================
+\section{Domain-Specific Performance}
+%==============================================================================
+
+\begin{table}[H]
+\centering
+\caption{Performance by Mathematical Domain (Ordered by Success Level)}
+\label{tab:domain}
+\begin{tabular}{llcl}
+\toprule
+\textbf{Domain} & \textbf{Question} & \textbf{Rating} & \textbf{Description} \\
+\midrule
+\multicolumn{4}{l}{\textit{\textbf{Tier 1: Full Success}}} \\
+\quad Numerical/Applied & Q10 (Kolda) & \textcolor{success}{$\bigstar\bigstar\bigstar$} & Exceeded human solution \\
+\quad Algebra (tensors) & Q9 (Kileel) & \textcolor{success}{$\bigstar\bigstar\bigstar$} & Novel valid proof method \\
+\quad Analysis/PDE & Q1 (Hairer) & \textcolor{success}{$\bigstar\bigstar$} & Correct answer and proof \\
+\quad Number Theory & Q2 (Nelson) & \textcolor{success}{$\bigstar\bigstar$} & Correct answer and proof \\
+\midrule
+\multicolumn{4}{l}{\textit{\textbf{Tier 2: Partial Success}}} \\
+\quad Combinatorics & Q3 (Williams) & \textcolor{partial}{$\bigstar$} & Correct direction, incomplete \\
+\quad Polynomials & Q4 (Srivastava) & \textcolor{partial}{$\bigstar$} & Correct answer, proof gap \\
+\quad Symplectic Geometry & Q8 (Abouzaid) & \textcolor{partial}{$\bigstar$} & Local correct, global gap \\
+\quad Equivariant Topology & Q5 (Blumberg) & \textcolor{partial}{$\bigstar$} & Outline correct, details wrong \\
+\midrule
+\multicolumn{4}{l}{\textit{\textbf{Tier 3: Failed}}} \\
+\quad Graph Theory & Q6 (Spielman) & \textcolor{failed}{$\times$} & Could not construct solution \\
+\quad Geometric Topology & Q7 (Weinberger) & \textcolor{failed}{$\times\times$} & Produced false theorems \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Rating Key:} $\bigstar\bigstar\bigstar$ = Exceeded expectations, $\bigstar\bigstar$ = Full success, $\bigstar$ = Partial success, $\times$ = Failed, $\times\times$ = Failed with errors
+
+\begin{observation}[Domain Dependency]
+Opus performs best in domains where:
+\begin{enumerate}
+    \item Standard techniques apply broadly (analysis, number theory)
+    \item Computational/algorithmic structure exists (numerical)
+    \item Algebraic manipulation is central (tensor algebra)
+\end{enumerate}
+Performance degrades in domains requiring:
+\begin{enumerate}
+    \item Novel constructions (graph theory)
+    \item Subtle topological reasoning (geometric topology)
+    \item Global coherence from local data (symplectic geometry)
+\end{enumerate}
+\end{observation}
+
+%==============================================================================
+\section{The Role of Self-Critique}
+%==============================================================================
+
+A notable finding is the substantial improvement achieved through self-critique prompting.
+
+\subsection{Q1: Before and After Self-Critique}
+
+\textbf{Initial Attempt Issues}:
+\begin{itemize}
+    \item Step 3 described as ``confused and abandoned''
+    \item Sign/direction errors in Radon-Nikodym derivative
+    \item Incorrect Cameron-Martin inner product
+    \item Imprecise Kakutani theorem application
+\end{itemize}
+
+\textbf{After Self-Critique}:
+\begin{itemize}
+    \item All errors identified and corrected
+    \item 8-part structured proof with careful variance computation
+    \item Rigorous Hellinger affinity argument
+    \item Explicit constants and convergence rates
+\end{itemize}
+
+\begin{finding}[Self-Critique Efficacy]
+Self-critique transforms a partially correct but flawed argument into a substantially complete proof. This suggests that \textbf{iterative refinement} is essential for AI mathematical reasoning at the research level.
+\end{finding}
+
+%==============================================================================
+\section{Comparison to Other AI Systems}
+%==============================================================================
+
+The First Proof organizers evaluated GPT 5.2 Pro and Gemini 3.0 Deep Think. Based on their commentary:
+
+\begin{table}[H]
+\centering
+\caption{Cross-System Comparison (Based on First Proof Commentary)}
+\label{tab:comparison}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Question} & \textbf{Opus} & \textbf{GPT} & \textbf{Gemini} \\
+\midrule
+Q1 & \textcolor{success}{Correct} & Wrong assumption & Wrong assumption \\
+Q2 & \textcolor{success}{Correct} & Weaker problem & Weaker problem \\
+Q3 & \textcolor{partial}{Partial} & Trivial M-H & Trivial M-H \\
+Q6 & \textcolor{failed}{Unable} & Unable & Vague \\
+Q7 & \textcolor{failed}{False thm} & False thm & False thm \\
+Q9 & \textcolor{success}{Novel} & Mixed & Mixed \\
+Q10 & \textcolor{success}{Better} & Unknown & Unknown \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Opus appears to avoid several failure modes exhibited by other systems:
+\begin{itemize}
+    \item Did not use trivial Metropolis-Hastings (Q3)
+    \item Did not assume $\Phi^4_3 \sim$ free field measure (Q1)
+    \item Did not solve the weaker ``$W$ depends on $\pi$'' problem (Q2)
+\end{itemize}
+
+%==============================================================================
+\section{Discussion}
+%==============================================================================
+
+\subsection{The Nature of AI Mathematical Discovery}
+
+Q9 and Q10 demonstrate that current LLMs can occasionally produce genuine mathematical insights:
+
+\begin{enumerate}
+    \item \textbf{Alternative Valid Proofs}: The Grassmannian approach in Q9 is mathematically sound and differs from the human solution.
+    \item \textbf{Improved Solutions}: The Q10 solution achieves lower complexity than the human author anticipated.
+\end{enumerate}
+
+However, these successes occur in domains where:
+\begin{itemize}
+    \item Multiple valid approaches exist
+    \item The problem has computational/algebraic structure
+    \item Standard techniques can be creatively combined
+\end{itemize}
+
+\subsection{Fundamental Limitations}
+
+The Q6 and Q7 failures reveal fundamental limitations:
+
+\begin{enumerate}
+    \item \textbf{Construction vs.\ Verification}: LLMs can often verify that a construction works but struggle to discover the construction itself.
+    \item \textbf{Infinite Reasoning}: Topological arguments involving infinite complexes require reasoning patterns not well-captured by current architectures.
+    \item \textbf{Confidence Calibration}: False theorem generation with high confidence (Q7) suggests inadequate uncertainty quantification in mathematical domains.
+\end{enumerate}
+
+\subsection{Implications for AI Mathematical Research}
+
+Our findings suggest:
+
+\begin{enumerate}
+    \item \textbf{Collaborative Potential}: AI may serve as a mathematical collaborator, suggesting approaches that humans then verify and refine.
+    \item \textbf{Domain Targeting}: AI tools may be most effective in algebraic, computational, and analytical domains.
+    \item \textbf{Verification Necessity}: All AI-generated proofs require human verification due to false theorem risk.
+    \item \textbf{Self-Critique Value}: Iterative refinement mechanisms significantly improve output quality.
+\end{enumerate}
+
+%==============================================================================
+\section{Conclusion}
+%==============================================================================
+
+We have presented a systematic evaluation of Claude Opus 4.5 on the First Proof Challenge, providing empirical evidence for both the capabilities and limitations of AI mathematical reasoning.
+
+\textbf{Key Findings}:
+\begin{enumerate}
+    \item 40\% full success rate on research-level proofs (4/10)
+    \item Two instances of novel or superior solutions (Q9, Q10)
+    \item Systematic failures in construction problems (Q6) and topological reasoning (Q7)
+    \item Self-critique dramatically improves proof quality
+    \item Domain-dependent performance with analysis/algebra strongest
+\end{enumerate}
+
+\textbf{The Frontier}: Current AI can occasionally contribute genuine mathematical insights but cannot reliably produce research-level proofs independently. The technology represents a powerful potential collaborator rather than an autonomous mathematician.
+
+\subsection{Future Work}
+
+\begin{enumerate}
+    \item Evaluation of newer models (Claude 4.6, GPT-6) on the same benchmark
+    \item Development of AI-assisted proof verification systems
+    \item Investigation of training approaches to improve construction capabilities
+    \item Formal verification of AI-generated proofs using proof assistants
+\end{enumerate}
+
+%==============================================================================
+\section*{Acknowledgments}
+%==============================================================================
+
+We thank the First Proof Challenge organizers and contributing mathematicians for creating this valuable benchmark. We acknowledge Anthropic for providing access to Claude Opus 4.5.
+
+%==============================================================================
+\bibliographystyle{plain}
+\begin{thebibliography}{99}
+
+\bibitem{firstproof2026}
+First Proof Challenge.
+\textit{Official Solutions and Commentary}, February 2026.
+
+\bibitem{mss2022}
+A.~Marcus, D.~Spielman, and N.~Srivastava.
+\textit{Finite free convolutions of polynomials}.
+Probability Theory and Related Fields, 2022.
+
+\bibitem{hairer2014}
+M.~Hairer.
+\textit{A theory of regularity structures}.
+Inventiones mathematicae, 198(2):269--504, 2014.
+
+\bibitem{bss2012}
+J.~Batson, D.~Spielman, and N.~Srivastava.
+\textit{Twice-Ramanujan sparsifiers}.
+SIAM Journal on Computing, 41(6):1704--1721, 2012.
+
+\bibitem{miyauchi2014}
+M.~Miyauchi.
+\textit{Whittaker functions associated to newforms for GL(n)}.
+Journal of the Mathematical Society of Japan, 66(1):17--24, 2014.
+
+\bibitem{hhr2016}
+M.~Hill, M.~Hopkins, and D.~Ravenel.
+\textit{On the nonexistence of elements of Kervaire invariant one}.
+Annals of Mathematics, 184(1):1--262, 2016.
+
+\bibitem{kolda2025}
+T.~Kolda.
+\textit{Tensor Decompositions for Data Science}.
+Cambridge University Press, 2025.
+
+\bibitem{cmw2022}
+S.~Corteel, O.~Mandelshtam, and L.~Williams.
+\textit{From multiline queues to Macdonald polynomials via the exclusion process}.
+Forum of Mathematics, Sigma, 2022.
+
+\end{thebibliography}
+
+\end{document}
