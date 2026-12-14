@@ -1,5 +1,7 @@
 # Research Findings: Extended Thinking Token Exhaustion
 
+> **Correction (December 2026).** These notes were written on 11 and 12 February 2026, before the official solutions were released, and are kept as they were except where marked *Corrected*. The checked account is `../../README.md`; the final answer of every recorded answer is quoted in `../../answer-analysis/final_answers.json`. Not every standard answer ended normally: five stopped at the 32,768-token limit (Q2 multi-attempt 2; Q5 zero-shot, multi-attempts 1 and 2; Q6 multi-attempt 1), and the Q6 self-critique answer ends mid-proof. The multi-attempt temperatures were 0.3, 0.5 and 0.7. Single-phase extended thinking was run on all ten questions only at 32,768 tokens; 65,536 and 128,000 were tried on Q1 only. In the two-phase run, Q9 and Q10 finished in phase 1 (57,342 and 65,950 tokens) and needed no phase 2. The "empty" answer is one newline character, not an empty string, and the single-phase thinking traces are 36,829 to 55,003 characters at 32,768 tokens, 99,260 at 65,536 and 181,234 at 128,000.
+
 ## Discovery Date: February 11-12, 2026
 
 ## Authors
@@ -10,7 +12,7 @@
 
 ## Executive Summary
 
-During evaluation of Claude Opus 4.6 on the 1stProof benchmark (10 research-level mathematics problems), we discovered that **extended thinking mode with maximum effort exhausts all available output tokens on reasoning alone**, producing no final response regardless of token budget.
+During evaluation of Claude Opus 4.6 on the 1stProof benchmark (10 research-level mathematics problems), we discovered that **extended thinking mode with maximum effort exhausts all available output tokens on reasoning alone**, producing no final response regardless of token budget. *Corrected: at 128,000 tokens Q9 and Q10 did produce an answer, in the two-phase run's first phase.*
 
 This finding has significant implications for understanding how frontier AI models allocate computational resources when faced with genuinely difficult problems.
 
@@ -45,9 +47,13 @@ When presented with research-level mathematics problems, Claude Opus 4.6 with `e
 | 65,536 | 65,536 | ~65K tokens | Empty (1 char) | `max_tokens` |
 | 128,000 | 128,000 | ~128K tokens | Empty (1 char) | `max_tokens` |
 
+*Corrected:* the 65,536 and 128,000 rows are Q1 only.
+
 ### Consistency Across Questions
 
 This behavior was observed across **all 10 questions** in the benchmark, spanning diverse mathematical fields. The model consistently prioritizes deeper reasoning over producing a response.
+
+*Corrected:* all ten at 32,768 tokens. At 128,000 tokens (two-phase run, phase 1) Q1 to Q8 reached the limit and Q9 and Q10 finished with an answer.
 
 ---
 
@@ -73,13 +79,13 @@ Importantly, **other response modes successfully produced complete solutions**:
 
 | Mode | Success Rate | Notes |
 |------|--------------|-------|
-| Zero-Shot | 10/10 | Complete proofs generated |
+| Zero-Shot | 10/10 | Complete proofs generated (*corrected*: Q5 stopped at the limit) |
 | Chain-of-Thought | 10/10 | Step-by-step solutions |
-| Multi-Attempt (3 temps) | 30/30 | Multiple valid approaches |
-| Self-Critique | 10/10 | Refined proofs with review |
+| Multi-Attempt (3 temps) | 30/30 | Multiple valid approaches (*corrected*: four stopped at the limit; validity not checked) |
+| Self-Critique | 10/10 | Refined proofs with review (*corrected*: Q6 ends mid-proof) |
 | Extended Thinking (max) | 0/10 | Token exhaustion |
 
-This demonstrates the model **can** solve these problems - the issue is specific to extended thinking with maximum effort.
+This demonstrates the model **can** solve these problems - the issue is specific to extended thinking with maximum effort. *Corrected: it shows that these modes return answers. Whether the answers are correct was not known when this was written; see the README.*
 
 ---
 
@@ -148,17 +154,17 @@ All thinking content has been preserved as research artifacts:
 
 ```
 responses/Q{1-10}/extended_thinking_v1/  # 32K token attempts
-responses/Q{1-10}/extended_thinking_v2/  # 65K token attempts
-responses/Q{1-10}/extended_thinking.json # 128K token attempts
+responses/Q1/extended_thinking_v2/       # 65K token attempt (Q1 only; corrected)
+responses/Q1/extended_thinking.json      # 128K token attempt (Q1 only; corrected)
 ```
 
-Each contains ~100K+ characters of mathematical reasoning, representing some of the deepest AI reasoning traces on research-level mathematics ever captured.
+*Corrected:* the thinking traces are 36,829 to 55,003 characters at 32K, 99,260 at 65K and 181,234 at 128K. (The first version said each holds ~100K+ characters and called them some of the deepest reasoning traces ever captured; there is no basis for that comparison.)
 
 ### Hash Verification
 
 All responses cryptographically hashed (SHA-256) for verification:
 - Empty response hash: `01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b`
-- (This is the SHA-256 hash of an empty string, confirming token exhaustion)
+- *Corrected:* this is the SHA-256 hash of a single newline ("\n"), the one-character answer. The hash of an empty string is `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
 
 ---
 
@@ -181,6 +187,8 @@ The two-phase approach successfully captured:
 2. A complete, rigorous proof as final answer (Phase 2)
 
 ### Q2-Q10: In Progress
+
+*Corrected (later result):* the run finished. Q2 to Q8 reached 128,000 tokens in phase 1 (Q7 127,999) and used 1,604 to 6,075 tokens in phase 2; Q9 and Q10 finished in phase 1 at 57,342 and 65,950 tokens.
 
 Continuation experiment running on remaining questions. Each question requires:
 - ~20-30 minutes for Phase 1 (128K tokens of streaming)

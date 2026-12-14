@@ -1,5 +1,7 @@
 # Evaluating Claude Opus 4.6 on the 1stProof Benchmark: Token Exhaustion in Extended Thinking Mode
 
+> **Correction (December 2026).** These notes were written on 11 and 12 February 2026, before the official solutions were released, and are kept as they were except where marked *Corrected*. The checked account is `../../README.md`; the final answer of every recorded answer is quoted in `../../answer-analysis/final_answers.json`. Not every standard answer ended normally: five stopped at the 32,768-token limit (Q2 multi-attempt 2; Q5 zero-shot, multi-attempts 1 and 2; Q6 multi-attempt 1), and the Q6 self-critique answer ends mid-proof. The multi-attempt temperatures were 0.3, 0.5 and 0.7. Single-phase extended thinking was run on all ten questions only at 32,768 tokens; 65,536 and 128,000 were tried on Q1 only. In the two-phase run, Q9 and Q10 finished in phase 1 (57,342 and 65,950 tokens) and needed no phase 2. The final answers were not all consistent: on Q8 five of seven answers say yes and the self-critique and extended-thinking answers say no; no Q5 answer gives a counterexample (Q5 asks for a criterion); Q10 asks for a method, not yes or no. Against the official answers, all seven Q7 answers are wrong. The chain-of-thought and second self-critique calls used their own system prompts, and several question summaries in Appendix A described different questions; both are corrected below.
+
 **Andrew Young**<sup>1</sup>, **Claude**<sup>2</sup> (Co-Author)
 
 <sup>1</sup> Independent Researcher
@@ -13,9 +15,9 @@
 
 We evaluate Claude Opus 4.6, Anthropic's most capable model as of February 2026, on the 1stProof Benchmark—a set of 10 research-level mathematics problems spanning stochastic analysis, representation theory, algebraic topology, and other advanced fields. Our evaluation employs six distinct prompting strategies to investigate optimal approaches for mathematical reasoning tasks.
 
-**Key Finding**: We discover that extended thinking mode with maximum effort (`effort: "max"`) exhausts 100% of available output tokens on internal reasoning, producing no final response regardless of token budget (32K, 65K, or 128K tokens). This phenomenon occurs consistently across all 10 problems.
+**Key Finding**: We discover that extended thinking mode with maximum effort (`effort: "max"`) exhausts 100% of available output tokens on internal reasoning, producing no final response regardless of token budget (32K, 65K, or 128K tokens). This phenomenon occurs consistently across all 10 problems. *Corrected: all ten at 32K; 65K and 128K were tried single-phase on Q1 only, and in the two-phase run Q9 and Q10 finished within 128K.*
 
-We propose a two-phase continuation approach that successfully captures both deep reasoning (128K tokens) and final responses (~4K tokens). All 10 questions receive complete, rigorous mathematical proofs across multiple prompting modes, demonstrating the model's capability on research-level problems when appropriately configured.
+We propose a two-phase continuation approach that successfully captures both deep reasoning (128K tokens) and final responses (~4K tokens). All 10 questions receive complete, rigorous mathematical proofs across multiple prompting modes, demonstrating the model's capability on research-level problems when appropriately configured. *Corrected: five answers stopped at the output limit, no proof has been checked by a mathematician, and all seven Q7 answers give the wrong final answer.*
 
 **Keywords**: Large Language Models, Mathematical Reasoning, Extended Thinking, Token Exhaustion, AI Evaluation
 
@@ -58,7 +60,7 @@ This study addresses three primary questions:
 |-----------|-------|
 | Model | Claude Opus 4.6 (`claude-opus-4-6`) |
 | API Version | 2026-02 |
-| Temperature | 0.0 (standard), 1.0 (extended thinking) |
+| Temperature | 0.0 (standard), 1.0 (extended thinking); multi-attempt 0.3, 0.5, 0.7 (*corrected*) |
 | Max Output Tokens | 32,768 (standard), 128,000 (extended thinking) |
 | Thinking Effort | "max" (highest capability) |
 
@@ -73,7 +75,7 @@ Direct question presentation without examples or scaffolding.
 Explicit instruction to decompose reasoning: "Think through this step by step."
 
 #### Multi-Attempt
-Three independent attempts at temperatures 0.0, 0.5, and 1.0, capturing solution diversity.
+Three independent attempts at temperatures 0.3, 0.5 and 0.7 (*corrected*: first written as 0.0, 0.5 and 1.0), capturing solution diversity.
 
 #### Self-Critique
 Two-phase approach: (1) initial solution, (2) self-review and revision.
@@ -86,7 +88,7 @@ Novel two-phase approach developed during this study (see Section 4).
 
 ### 2.3 System Prompt
 
-All modes use a consistent system prompt emphasizing:
+*Corrected:* the chain-of-thought and second self-critique calls use their own system prompts. The others use a system prompt emphasizing:
 - Publication-quality mathematical rigor
 - Peer-reviewed citations where applicable
 - Complete logical progression
@@ -107,29 +109,29 @@ All modes use a consistent system prompt emphasizing:
 
 | Mode | Questions Answered | Complete Proofs | Stop Reason |
 |------|--------------------|-----------------|-------------|
-| Zero-Shot | 10/10 | 10/10 | `end_turn` |
+| Zero-Shot | 10/10 | 9/10 (*corrected*) | `end_turn` (Q5: `max_tokens`) |
 | Chain-of-Thought | 10/10 | 10/10 | `end_turn` |
-| Multi-Attempt | 30/30 | 30/30 | `end_turn` |
-| Self-Critique | 10/10 | 10/10 | `end_turn` |
+| Multi-Attempt | 30/30 | 26/30 (*corrected*) | `end_turn` (Q2 #2, Q5 #1, Q5 #2, Q6 #1: `max_tokens`) |
+| Self-Critique | 10/10 | not recorded (*corrected*; Q6 ends mid-proof) | not recorded |
 | Extended Thinking | 10/10 | **0/10** | `max_tokens` |
-| Extended + Continuation | 10/10 | 10/10 | `continued` |
+| Extended + Continuation | 10/10 | 10/10 | `continued` (Q9, Q10: `end_turn` in phase 1) |
 
 ### 3.2 Answer Consistency
 
-Strong consensus across prompting modes for final answers:
+Strong consensus across prompting modes for final answers. *Corrected (December 2026): the table overstated it; corrections are marked in the rows.*
 
 | Question | Answer | Mode Agreement |
 |----------|--------|----------------|
 | Q1 | Mutually Singular | 7/7 |
 | Q2 | Yes (exists) | 7/7 |
-| Q3 | Yes (polynomial mixing) | 7/7 |
+| Q3 | Yes (a chain is constructed; *corrected*: not "polynomial mixing") | 7/7 |
 | Q4 | Yes (inequality holds) | 7/7 |
-| Q5 | No (counterexample) | 7/7 |
+| Q5 | *Corrected:* not a yes/no question; different criteria, no counterexample | none |
 | Q6 | Yes (light vertices exist) | 7/7 |
-| Q7 | Yes (Davis construction) | 7/7 |
-| Q8 | Yes (smoothings exist) | 7/7 |
-| Q9 | Yes (polynomial-time) | 7/7 |
-| Q10 | Yes (condition bound) | 7/7 |
+| Q7 | Yes (Davis construction); *corrected*: the official answer is no | 7/7 |
+| Q8 | Yes (smoothings exist) | *Corrected:* 5/7; self-critique and extended thinking say no |
+| Q9 | Yes (*corrected*: a degree-2 polynomial map, not "polynomial-time") | 7/7 |
+| Q10 | *Corrected:* not a yes/no question; preconditioned conjugate gradient in every answer | 7/7 |
 
 ### 3.3 Proof Quality Assessment
 
@@ -138,7 +140,7 @@ Qualitative analysis of generated proofs reveals:
 - **Rigorous notation**: Proper LaTeX-style mathematical formatting
 - **Logical structure**: Clear theorem statements, lemmas, and conclusions
 - **Citations**: References to peer-reviewed tools (not solutions)
-- **Novel approaches**: Multiple distinct proof strategies per question
+- **Novel approaches**: Multiple distinct proof strategies per question. *Corrected: distinct, yes; nothing in the record shows them to be novel.*
 
 ---
 
@@ -156,7 +158,7 @@ During extended thinking evaluation, we observed an unexpected behavior: the mod
 | 65,536 | 65,536 | ~65K | Empty | `max_tokens` |
 | 128,000 | 128,000 | ~128K | Empty | `max_tokens` |
 
-This behavior was **consistent across all 10 questions**, regardless of mathematical field or problem structure.
+This behavior was **consistent across all 10 questions**, regardless of mathematical field or problem structure. *Corrected: all ten at 32,768 tokens; the 65,536 and 128,000 rows are Q1 only.*
 
 ### 4.3 Interpretation
 
@@ -206,8 +208,9 @@ if response1.response.strip() == "":
 |----------|----------------|----------------|------------------|
 | Q1 | 128,000 | 4,447 | Complete proof |
 | Q2 | 128,000 | 4,129 | Complete proof |
-| Q3 | 128,000 | ~4,000 | Complete proof |
-| ... | 128,000 | ~4,000 | Complete proof |
+| Q3 | 128,000 | 2,992 | Complete proof |
+| Q4 to Q8 | 128,000 (Q7: 127,999) | 1,604 to 6,075 | Complete proof (*corrected*: not checked) |
+| Q9, Q10 | 57,342; 65,950 (`end_turn`) | 0 | Answer from phase 1 |
 
 ---
 
@@ -235,7 +238,7 @@ if response1.response.strip() == "":
 
 ### 5.3 Proof Novelty
 
-Analysis of citations in generated proofs reveals references to mathematical **tools** (theorems, lemmas, techniques) rather than **solutions**. This suggests the model generates novel proof strategies rather than regurgitating training data.
+Analysis of citations in generated proofs reveals references to mathematical **tools** (theorems, lemmas, techniques) rather than **solutions**. This suggests the model generates novel proof strategies rather than regurgitating training data. *Withdrawn (December 2026): citing tools rather than solutions does not show that a proof strategy is novel.*
 
 Example citations:
 - Bernstein-Zelevinsky theory (Q2)
@@ -248,7 +251,7 @@ Example citations:
 
 We present the first independent evaluation of Claude Opus 4.6 on research-level mathematics, discovering a significant phenomenon in extended thinking mode. When given maximum computational freedom on genuinely difficult problems, the model prioritizes deeper analysis indefinitely rather than producing a response.
 
-Our two-phase continuation approach successfully captures both deep reasoning (128K tokens) and complete mathematical proofs. All 10 questions in the 1stProof benchmark receive rigorous solutions across multiple prompting modes.
+Our two-phase continuation approach successfully captures both deep reasoning (128K tokens) and complete mathematical proofs. All 10 questions in the 1stProof benchmark receive rigorous solutions across multiple prompting modes. *Corrected: every question received answers; whether they are rigorous was not checked, and all seven Q7 answers are wrong.*
 
 This work contributes to understanding how AI systems allocate cognitive resources and suggests the need for explicit mechanisms to balance reasoning depth with response generation in frontier models.
 
@@ -262,7 +265,7 @@ All experimental data, including:
 - Thinking content (where captured)
 - Experiment scripts
 
-Available at: [GitHub Repository URL]
+Available at: https://github.com/Lumi-node/1stProof-Opus-Experiment
 
 ---
 
@@ -294,14 +297,14 @@ Available at: [GitHub Repository URL]
 |----|-------|------------------|
 | Q1 | Stochastic Analysis | Mutual singularity of Phi-4 measure under translations |
 | Q2 | Representation Theory | Existence of universal Whittaker functions for Rankin-Selberg |
-| Q3 | Algebraic Combinatorics | Mixing time of Markov chains on restricted partitions |
-| Q4 | Spectral Graph Theory | Logarithmic derivative inequality for real-rooted polynomials |
-| Q5 | Algebraic Topology | Slice filtration completeness in equivariant stable categories |
-| Q6 | Spectral Graph Theory | Light vertex subsets in graphs with bounded independence |
+| Q3 | Algebraic Combinatorics | Existence of a nontrivial Markov chain on S_n(λ) with stationary distribution F*_μ/P*_λ (*corrected*) |
+| Q4 | Spectral Graph Theory | A finite free Stam inequality, 1/Φ_n(p ⊞_n q) ≥ 1/Φ_n(p) + 1/Φ_n(q), for real-rooted polynomials (*corrected*) |
+| Q5 | Algebraic Topology | Characterise O-slice connectivity of a G-spectrum through its geometric fixed points (*corrected*) |
+| Q6 | Spectral Graph Theory | Existence of ε-light vertex subsets of size at least cε\|V\| in every graph (*corrected*) |
 | Q7 | Lattices in Lie Groups | Uniform lattices with 2-torsion as fundamental groups |
 | Q8 | Symplectic Geometry | Lagrangian smoothings of polyhedral surfaces |
-| Q9 | Tensor Analysis | Polynomial-time separability detection for tensors |
-| Q10 | Numerical Linear Algebra | Condition number bounds for infinite-dimensional tensor CG |
+| Q9 | Tensor Analysis | Existence of a polynomial map F, independent of the matrices and of bounded degree, that vanishes exactly when λ is separable (*corrected*) |
+| Q10 | Numerical Linear Algebra | Preconditioned conjugate gradient for the mode-k RKHS subproblem of a CP decomposition, with costs (*corrected*) |
 
 ---
 
