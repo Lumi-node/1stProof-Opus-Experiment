@@ -1,5 +1,7 @@
 # Q8 Comparison: Polyhedral Lagrangian Smoothing
 
+> **Correction (December 2026).** The model was Claude Opus 4.6 (`claude-opus-4-6`). The rating PARTIAL is withdrawn: this question is now not assessed. The errors below are section 4.8 of the organisers' document, about other models' "internet" and "no-internet" answers. Five recorded Opus answers (zero-shot, chain of thought, multi-attempts 1 to 3) say yes; the self-critique answer, whose first answer was yes, and the extended-thinking answer say no. The yes answers model a vertex mainly as two Lagrangian planes crossing transversally, not as the product of two corners of the official Lemma 1; their proofs were not assessed. Statements corrected below are marked *Corrected*. The final answer of every recorded answer is quoted in `../final_answers.json`; `../../README.md` (Results) gives the evidence.
+
 ## Question Summary
 Does a polyhedral Lagrangian surface K with exactly 4 faces at every vertex necessarily have a Lagrangian smoothing?
 
@@ -9,9 +11,9 @@ Does a polyhedral Lagrangian surface K with exactly 4 faces at every vertex nece
 
 | Aspect | Human (Abouzaid) | Opus |
 |--------|------------------|------|
-| **Final Answer** | YES | YES (local part) |
-| **Local Analysis** | Lemma 1: Linear symplectic normal form | Correct |
-| **Global Gluing** | Conormal fibration construction | INCOMPLETE |
+| **Final Answer** | YES | *Corrected:* YES in 5 of 7; NO in the self-critique and extended-thinking answers |
+| **Local Analysis** | Lemma 1: Linear symplectic normal form | *Corrected:* a different local model; not assessed |
+| **Global Gluing** | Conormal fibration construction | Not assessed |
 
 ---
 
@@ -79,6 +81,8 @@ For embedding R² → R⁴ linear on quadrants with Lagrangian image Σ not in a
 
 ## Error Severity Analysis
 
+*Corrected (December 2026):* both errors below are in other models' answers, not Opus's.
+
 ### Internet Version Error
 "Claimed one can choose disjoint neighbourhoods of edges and vertices"
 - This is FALSE
@@ -103,13 +107,13 @@ For embedding R² → R⁴ linear on quadrants with Lagrangian image Σ not in a
 | Q8 | Yes | No | Compatibility error |
 | Q4 | Answer OK | Proof No | Missing technique |
 
-Q8 is interesting because Opus understood the local picture but made a specific topological error about neighborhood structure.
+Q8 is interesting because Opus understood the local picture but made a specific topological error about neighborhood structure. *Corrected (December 2026): withdrawn; the error was another model's.*
 
 ---
 
 ## Verdict: **PARTIAL - LOCAL CORRECT, GLOBAL GAP**
 
-Opus correctly identified the local smoothing argument (same linear algebra as Lemma 1) but failed on the global compatibility. The errors are specific and repairable in principle but would require significant additional work.
+*Corrected (December 2026): withdrawn; not assessed.* The first version said: Opus correctly identified the local smoothing argument (same linear algebra as Lemma 1) but failed on the global compatibility. The errors are specific and repairable in principle but would require significant additional work.
 
 ### Key Lesson:
 Symplectic geometry problems often have local-global gaps where the local picture is clear but global consistency is subtle. Opus handled the local part well but stumbled on gluing.

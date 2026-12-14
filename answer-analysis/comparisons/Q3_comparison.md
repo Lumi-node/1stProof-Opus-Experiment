@@ -1,5 +1,7 @@
 # Q3 Comparison: Markov Chain on S_n(λ)
 
+> **Correction (December 2026).** The model was Claude Opus 4.6 (`claude-opus-4-6`). The rating PARTIAL stands as the author's reading. One statement is corrected: the zero-shot answer does use the Metropolis–Hastings chain that section 4.3 of the organisers' document calls trivial. Statements corrected below are marked *Corrected*. The final answer of every recorded answer is quoted in `../final_answers.json`; `../../README.md` (Results) gives the evidence.
+
 ## Question Summary
 Does there exist a **nontrivial** Markov chain on S_n(λ) with stationary distribution F*_μ/P*_λ at q=1?
 
@@ -59,11 +61,13 @@ Opus tried to derive rates from Hecke algebra identities. While mathematically i
 
 | Mode | Opus? |
 |------|-------|
-| Used trivial Metropolis-Hastings | NO - avoided |
+| Used trivial Metropolis-Hastings | *Corrected:* YES in the zero-shot answer ("The Metropolis–Hastings chain with uniform adjacent transposition proposals"); the other six answers propose other chains |
 | Replaced interpolation polynomials | NO |
 | Used Ben Dali-Williams formula directly | NO |
 
 **Opus avoided trivial approaches but couldn't find non-trivial construction**
+
+*Corrected (December 2026):* the zero-shot answer did not avoid the trivial approach.
 
 ---
 

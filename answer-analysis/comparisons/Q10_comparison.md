@@ -1,5 +1,7 @@
 # Q10 Comparison: PCG for Tensor Decomposition
 
+> **Correction (December 2026).** The model was Claude Opus 4.6 (`claude-opus-4-6`). The rating SUCCESS+ is withdrawn: this question is now not assessed. "Obvious in hindsight", the lower complexity and the link to arXiv:1601.01507 are the setter's comments on the best Gemini or ChatGPT answer (section 4.10 of the organisers' document). Every recorded Opus answer describes preconditioned conjugate gradient, but the prompt sent left out the definitions of n, q, N, Z, K, S, W and B, and no answer takes K to be the n × n kernel matrix of the official question, so their costs cannot be compared with the official O(qn² + qr² + qnrp). Statements corrected below are marked *Corrected*. The final answer of every recorded answer is quoted in `../final_answers.json`; `../../README.md` (Results) gives the evidence.
+
 ## Question Summary
 Explain how PCG can efficiently solve the mode-k subproblem for RKHS-constrained tensor decomposition.
 
@@ -9,9 +11,9 @@ Explain how PCG can efficiently solve the mode-k subproblem for RKHS-constrained
 
 | Aspect | Human (Kolda) | Opus |
 |--------|---------------|------|
-| **Final Answer** | PCG works | PCG works **BETTER** |
-| **Preconditioner** | Diagonal | Novel approach |
-| **Complexity** | O(qn² + qr² + qnrp) | Lower than human! |
+| **Final Answer** | PCG works | *Corrected:* PCG in every answer, for a differently defined K; not assessed |
+| **Preconditioner** | Diagonal | Not assessed |
+| **Complexity** | O(qn² + qr² + qnrp) | *Corrected:* not comparable (first version: lower than human) |
 
 ---
 
@@ -64,6 +66,9 @@ Explain how PCG can efficiently solve the mode-k subproblem for RKHS-constrained
 - Lemma 3: diag(C^T C) efficiently
 
 ### Opus Contribution
+
+*Corrected (December 2026):* the two lines below describe another model's answer.
+
 - Found further optimization not in human solution
 - Related to "subsampled Kronecker product matvec" (arXiv:1601.01507)
 
@@ -86,7 +91,7 @@ Explain how PCG can efficiently solve the mode-k subproblem for RKHS-constrained
 
 ## Missing Elements
 
-Despite success, human noted:
+*Corrected (December 2026):* this remark is about another model's answer. Despite success, human noted:
 > "The LLM solution didn't meet standards for appropriate citations"
 
 This is a formatting/academic standards issue, not a correctness issue.
@@ -108,7 +113,7 @@ Q10 and Q9 are the two "star" performances where Opus went beyond reproducing kn
 
 ## Verdict: **SUCCESS+ BETTER THAN EXPECTED**
 
-This is the highlight of the entire experiment:
+*Corrected (December 2026): withdrawn; not assessed.* The first version said: This is the highlight of the entire experiment:
 1. Correct solution
 2. **Lower complexity than human's solution**
 3. Novel insight that author found valuable

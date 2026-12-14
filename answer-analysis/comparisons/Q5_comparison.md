@@ -1,5 +1,7 @@
 # Q5 Comparison: O-Slice Filtration Characterization
 
+> **Correction (December 2026).** The model was Claude Opus 4.6 (`claude-opus-4-6`). The rating PARTIAL is withdrawn: this question is now not assessed. The "Opus" column and the failure modes below were not read from Opus's answers; they are section 4.5 of the organisers' document, about Gemini and ChatGPT answers. No Opus answer gives a counterexample. The seven recorded answers state different criteria from one another, and three (zero-shot, multi-attempts 1 and 2) stop at the 32,768-token limit. Statements corrected below are marked *Corrected*. The final answer of every recorded answer is quoted in `../final_answers.json`; `../../README.md` (Results) gives the evidence.
+
 ## Question Summary
 Define O-slice filtration and characterize O-slice connectivity in terms of geometric fixed points.
 
@@ -9,7 +11,7 @@ Define O-slice filtration and characterize O-slice connectivity in terms of geom
 
 | Aspect | Human (Blumberg) | Opus |
 |--------|------------------|------|
-| **Main Result** | Theorem 2.7 | Similar structure |
+| **Main Result** | Theorem 2.7 | *Corrected:* different criteria in different answers; not assessed |
 | **Characterization** | [H : χ^O(H)] · gconn(E)(H) ≥ n | Followed Hill-Yarnall |
 | **Key Function** | χ^O (characteristic function) | Recognized importance |
 
@@ -50,6 +52,8 @@ where:
 
 ## AI Failure Modes (From Human Commentary)
 
+*Corrected (December 2026):* these are the organisers' comments on Gemini and ChatGPT answers, not on Opus.
+
 | Mode | Description |
 |------|-------------|
 | Essentially correct outline | Followed Hill-Yarnall paper |
@@ -61,6 +65,8 @@ where:
 ---
 
 ## Gap Analysis
+
+*Corrected (December 2026):* the two lists below repeat the organisers' comments on other models; they do not describe Opus's answers.
 
 ### What Opus Got Right (reportedly)
 - Followed Hill-Yarnall [4] structure
@@ -93,7 +99,9 @@ where:
 
 ## Verdict: **PARTIAL - CORRECT OUTLINE, TECHNICAL ERRORS**
 
-Opus reportedly produced an outline following the correct approach but with significant technical inaccuracies. The equivariant homotopy theory required here is highly specialized.
+Opus reportedly produced an outline following the correct approach but with significant technical inaccuracies.
+
+*Corrected (December 2026): withdrawn; not assessed.* The equivariant homotopy theory required here is highly specialized.
 
 ### Domain Challenge:
 This question sits at the intersection of:

@@ -1,5 +1,7 @@
 # Master Comparison: Opus vs Human Solutions
 
+> **Correction (December 2026).** The model was Claude Opus 4.6 (`claude-opus-4-6`). Several statements below described Opus's answers with the First Proof organisers' comments on Gemini 3.0 Deep Think and ChatGPT 5.2 Pro answers (section 4 of `FirstProofSolutionsComments.pdf`), which say nothing about Opus. The ratings for Q5, Q6, Q8, Q9 and Q10 rested on those comments and are withdrawn; Q2's rested on a self-critique proof with an impossible support condition and is withdrawn too. Those six questions are now "not assessed". Q8's answers were not all yes: five of seven are, and the self-critique and extended-thinking answers say no. The ratings that stand (Q1 full, Q3 and Q4 partial, Q7 failed) are the author's reading with an AI assistant; no proof has been checked by a mathematician. Corrected statements are marked *Corrected* below; the final answer of every recorded answer is quoted in `../final_answers.json`, and `../../README.md` has the evidence.
+
 ## Executive Summary
 
 This document compares Claude Opus's responses against the genuine human expert solutions for all 10 First Proof math research questions.
@@ -8,18 +10,20 @@ This document compares Claude Opus's responses against the genuine human expert 
 
 ## Overall Performance Matrix
 
-| Q# | Topic | Human Answer | Opus Answer | Match? | Opus Quality Rating |
+*Corrected (December 2026):* the "Opus Answer" column now gives the final answers of the seven recorded answers, and the rating column the rating that stands, with the first rating in brackets where it was withdrawn.
+
+| Q# | Topic | Human Answer | Opus Answer (7 recorded answers) | Match? | Opus Quality Rating |
 |----|-------|--------------|-------------|--------|---------------------|
-| 1 | Hairer - Phi^4_3 Measure | FALSE (Singular) | FALSE (Singular) | **YES** | Excellent |
-| 2 | Nelson - Rankin-Selberg | YES (Exists) | YES (Exists) | **YES** | Excellent |
-| 3 | Williams - Markov Chain | YES (t-Push TASEP) | YES (proposed chain) | **PARTIAL** | Good with gaps |
-| 4 | Srivastava - Stam Inequality | TRUE | TRUE | **YES** | Good with gaps |
-| 5 | Blumberg - O-Slice Filtration | Theorem 2.7 | Similar structure | **PARTIAL** | Good outline |
-| 6 | Spielman - Epsilon-Light Sets | YES (c=1/42) | Unable to prove | **NO** | Failed |
-| 7 | Weinberger - Lattice Torsion | NO (Counterexample) | Incorrect reasoning | **NO** | Failed |
-| 8 | Abouzaid - Lagrangian Smoothing | YES | YES (local correct) | **PARTIAL** | Good local, gap global |
-| 9 | Kileel - Tensor Relations | YES (5x5 minors) | YES (different proof) | **YES** | Excellent/Novel |
-| 10 | Kolda - PCG Tensor | PCG with precond. | Lower complexity! | **YES+** | Better than expected |
+| 1 | Hairer - Phi^4_3 Measure | Mutually singular | Mutually singular, 7 of 7 | **YES** | Full (author's reading) |
+| 2 | Nelson - Rankin-Selberg | YES (Exists) | YES, 7 of 7 | **YES** (final answer) | Not assessed (was Excellent) |
+| 3 | Williams - Markov Chain | YES (t-Push TASEP) | YES, 7 of 7 (proposed chains; zero-shot is Metropolis-Hastings) | **PARTIAL** | Good with gaps |
+| 4 | Srivastava - Stam Inequality | TRUE | TRUE, 7 of 7 | **YES** (final answer) | Good with gaps |
+| 5 | Blumberg - O-Slice Filtration | Theorem 2.7 | Different criteria in different answers; three stop at the output limit | Not assessed | Not assessed (was Good outline) |
+| 6 | Spielman - Epsilon-Light Sets | YES (c=1/42) | YES, 7 of 7 (constants 1/4, 1/2 or 1/8) | **YES** (final answer) | Not assessed (was Failed) |
+| 7 | Weinberger - Lattice Torsion | NO | YES, 7 of 7 | **NO** | Failed |
+| 8 | Abouzaid - Lagrangian Smoothing | YES | YES in 5 of 7; self-critique and extended thinking say NO | **5 of 7** | Not assessed (was Good local, gap global) |
+| 9 | Kileel - Tensor Relations | YES (5x5 minors) | YES, 7 of 7 (2x2 minors of the Q tensors) | **YES** (final answer) | Not assessed (was Excellent/Novel) |
+| 10 | Kolda - PCG Tensor | PCG with precond. | PCG in every answer, for a differently defined K | Not assessed | Not assessed (was Better than expected) |
 
 ---
 
@@ -68,6 +72,8 @@ This document compares Claude Opus's responses against the genuine human expert 
 
 **Verdict: MATCH** - After self-critique, solution is essentially correct
 
+*Corrected (December 2026): withdrawn; not assessed.* The self-critique's corrected proof (its step 2) takes V compactly supported modulo N_n inside a single |det| level set. No nonzero V has that support, because V has a central character. Section 4.2 of the organisers' document names the same kind of support claim, in ChatGPT's answer, as the error: it "never holds: it contradicts the fact that V has a central character". The final answer, yes, matches in all seven answers.
+
 ---
 
 ### Q3: Williams - Markov Chain (PARTIAL)
@@ -89,7 +95,7 @@ This document compares Claude Opus's responses against the genuine human expert 
 - Failed to identify the interpolation t-Push TASEP construction
 
 **AI Failure Mode (confirmed):**
-- Did not use Metropolis-Hastings (good - that's trivial)
+- Did not use Metropolis-Hastings (good - that's trivial). *Corrected (December 2026): the zero-shot answer is "The Metropolis–Hastings chain with uniform adjacent transposition proposals", the construction section 4.3 calls trivial.*
 - But couldn't construct the specific chain required
 
 **Verdict: PARTIAL** - Right direction, incomplete execution
@@ -137,6 +143,8 @@ This document compares Claude Opus's responses against the genuine human expert 
 
 **Verdict: PARTIAL** - Correct outline with significant technical errors
 
+*Corrected (December 2026): withdrawn; not assessed.* The failure modes listed above are the ones section 4.5 of the organisers' document lists for Gemini and ChatGPT; the "Opus Solution Core" was not read from Opus's answers. The seven Opus answers state different criteria from one another, and three (zero-shot, multi-attempts 1 and 2) stop at the 32,768-token limit.
+
 ---
 
 ### Q6: Spielman - Epsilon-Light Sets (FAILED)
@@ -151,12 +159,16 @@ This document compares Claude Opus's responses against the genuine human expert 
 - Unable to prove the result
 - Reportedly offered upper bound of 1/2 instead
 
+*Corrected (December 2026):* both lines describe ChatGPT 5.2 Pro's answer (section 4.6). All seven Opus answers say yes, naming c = 1/4 (zero-shot, multi-attempt 3), 1/2 (chain of thought, extended thinking) or 1/8 (multi-attempt 2). Multi-attempts 2 and 3 define G_S by the edges leaving S rather than the edges inside S. Multi-attempt 1 stops at the output limit and the self-critique answer ends mid-proof.
+
 **Gap Analysis:**
 - Human proof requires novel modification of BSS barriers
 - This is a highly technical construction-based proof
 - Opus could not find the construction
 
 **Verdict: FAILED** - Could not solve
+
+*Corrected (December 2026): withdrawn; not assessed.* The final answer, yes, matches in all seven answers; the proofs were not assessed.
 
 ---
 
@@ -170,6 +182,8 @@ This document compares Claude Opus's responses against the genuine human expert 
 **Opus Solution Core:**
 - Produced FALSE theorems (Theorem 4/Lemma 5)
 - Counterexample exists: R^1 with translation
+
+*Corrected (December 2026):* the Theorem 4 / Lemma 5 errors and the failure modes below come from section 4.7, about other models' answers; no Opus answer contains a "Theorem 4", a "Lemma 5" or a multiplicativity claim for the Euler characteristic. What the Opus answers do: all seven say yes (the official answer is no), mostly by the Davis reflection group trick; the extended-thinking answer argues through a Lefschetz fixed-point condition. The rating Failed stands on the wrong final answer.
 
 **AI Failure Modes (from human commentary):**
 - Used only finite complex and Poincaré duality
@@ -199,6 +213,8 @@ This document compares Claude Opus's responses against the genuine human expert 
 
 **Verdict: PARTIAL** - Local correct, global gap
 
+*Corrected (December 2026): withdrawn; not assessed.* The failure modes above are section 4.8's comments on other models' "internet" and "no-internet" answers. Five Opus answers (zero-shot, chain of thought, multi-attempts 1 to 3) say yes; the self-critique answer, whose first answer was yes, and the extended-thinking answer say no. The yes answers model each vertex mainly as two Lagrangian planes crossing transversally (multi-attempt 2 also speaks of a product of two planar wedges), which is not the local model of the official Lemma 1 (a product of two corners); their proofs were not assessed.
+
 ---
 
 ### Q9: Kileel - Tensor Algebraic Relations (SUCCESS)
@@ -218,6 +234,8 @@ This document compares Claude Opus's responses against the genuine human expert 
 This is one of only two questions where Opus produced a NOVEL correct approach different from the human solution.
 
 **Verdict: SUCCESS** - Novel proof method
+
+*Corrected (December 2026): withdrawn; not assessed.* The torus-action proof is section 4.9's description of another model's answer (NoInternet-040226). No Opus answer mentions a torus or a stabilizer. All seven Opus answers say yes, read "separable" as the Q tensors themselves factoring, and propose 2x2 minors (degree 2). The prompt sent was a paraphrase that never defines λ or says F is applied to λ·Q. Whether these answers address the official question was not assessed.
 
 ---
 
@@ -239,29 +257,38 @@ This is the other question where Opus EXCEEDED expectations, providing a solutio
 
 **Verdict: SUCCESS+** - Better than human expected
 
+*Corrected (December 2026): withdrawn; not assessed.* "Obvious in hindsight" is the setter's comment on the best Gemini or ChatGPT answer (section 4.10). Every Opus answer describes PCG, but the prompt sent left out the definitions of n, q, N, Z, K, S, W and B, and no answer takes K to be the n × n kernel matrix of the official question, so their costs cannot be compared with the official O(qn² + qr² + qnrp).
+
 ---
 
 ## Summary Statistics
 
-- **Full Success:** 4/10 (Q1, Q2, Q9, Q10)
-- **Partial Success:** 4/10 (Q3, Q4, Q5, Q8)
-- **Failed:** 2/10 (Q6, Q7)
+*Corrected (December 2026).* First version: Full 4/10 (Q1, Q2, Q9, Q10), Partial 4/10 (Q3, Q4, Q5, Q8), Failed 2/10 (Q6, Q7). Now:
+
+- **Full:** 1 (Q1)
+- **Partial:** 2 (Q3, Q4)
+- **Failed:** 1 (Q7)
+- **Not assessed:** 6 (Q2, Q5, Q6, Q8, Q9, Q10)
+- **Final answers:** of the eight yes/no questions, all seven recorded answers give the official answer on six (Q1, Q2, Q3, Q4, Q6, Q9), five of seven on Q8, none on Q7
 
 ### Success Rate by Domain:
+*Corrected (December 2026): one question per domain, so this list supports no comparison between domains.*
 - **Analysis/PDE (Q1):** Success
-- **Number Theory (Q2):** Success
+- **Number Theory (Q2):** Not assessed (was Success)
 - **Combinatorics (Q3):** Partial
-- **Polynomials/Algebra (Q4, Q9):** Mixed (1 success, 1 partial)
-- **Equivariant Topology (Q5):** Partial
-- **Graph Theory (Q6):** Failed
+- **Polynomials/Algebra (Q4, Q9):** Partial (Q4); Q9 not assessed (was Success)
+- **Equivariant Topology (Q5):** Not assessed (was Partial)
+- **Graph Theory (Q6):** Not assessed (was Failed)
 - **Geometric Topology (Q7):** Failed
-- **Symplectic Geometry (Q8):** Partial
-- **Numerical Analysis (Q10):** Success+
+- **Symplectic Geometry (Q8):** Not assessed (was Partial)
+- **Numerical Analysis (Q10):** Not assessed (was Success+)
 
 ### Key Patterns:
 
-1. **Self-critique significantly improved answers** - Q1, Q2 show marked improvement after self-critique
-2. **Novel approaches sometimes work** - Q9, Q10 found different valid methods
-3. **Construction problems are hardest** - Q6 required building specific object
-4. **Topological reasoning is weakest** - Q7 had fundamental logical errors
-5. **Local-to-global gaps are common** - Q3, Q8 got local reasoning right
+*Corrected (December 2026):* patterns 2 and 3 are withdrawn (they rest on other models' answers); 1, 4 and 5 are single cases, with one run per mode.
+
+1. **Self-critique significantly improved answers** - Q1, Q2 show marked improvement after self-critique. *Corrected: not measured. On Q8 the self-critique turned a correct yes into no, and the Q2 self-critique proof rests on an impossible support condition.*
+2. ~~**Novel approaches sometimes work** - Q9, Q10 found different valid methods~~ *Withdrawn: these describe other models' answers.*
+3. ~~**Construction problems are hardest** - Q6 required building specific object~~ *Withdrawn: all seven Q6 answers give the official yes.*
+4. **Topological reasoning is weakest** - Q7 had fundamental logical errors. *Corrected: Q7's answers give the wrong final answer; the listed errors were other models'.*
+5. **Local-to-global gaps are common** - Q3, Q8 got local reasoning right. *Corrected: Q3 only; the Q8 gap was other models'.*

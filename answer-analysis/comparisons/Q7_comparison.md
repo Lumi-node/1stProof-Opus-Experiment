@@ -1,5 +1,7 @@
 # Q7 Comparison: Uniform Lattice with 2-Torsion
 
+> **Correction (December 2026).** The model was Claude Opus 4.6 (`claude-opus-4-6`). The rating FAILED stands, on the final answer: all seven recorded answers say yes, and the official answer is no. The errors listed below (Theorem 4 / Lemma 5, Euler-characteristic multiplicativity, the missed RP² example) are section 4.7 of the organisers' document, about other models' answers. No Opus answer contains a "Theorem 4", a "Lemma 5" or that multiplicativity claim. Most Opus answers use the Davis reflection group trick; the extended-thinking answer argues through a Lefschetz fixed-point condition. Statements corrected below are marked *Corrected*. The final answer of every recorded answer is quoted in `../final_answers.json`; `../../README.md` (Results) gives the evidence.
+
 ## Question Summary
 Can a uniform lattice Γ with 2-torsion in a real semisimple group be π₁ of a compact manifold with rationally acyclic universal cover?
 
@@ -9,7 +11,7 @@ Can a uniform lattice Γ with 2-torsion in a real semisimple group be π₁ of a
 
 | Aspect | Human (Weinberger) | Opus |
 |--------|---------------------|------|
-| **Final Answer** | NO | INCORRECT REASONING |
+| **Final Answer** | NO | *Corrected:* YES in all seven answers (wrong) |
 | **Method** | Fowler's theorem + cobordism | Failed approach |
 | **Key Issue** | Fundamentally different | Logical errors |
 
@@ -51,6 +53,8 @@ Can a uniform lattice Γ with 2-torsion in a real semisimple group be π₁ of a
 
 ## The Fundamental Error
 
+*Corrected (December 2026):* this section describes other models' answers (section 4.7); no Opus answer makes the multiplicativity claim or discusses the RP² example.
+
 ### Opus's Incorrect Reasoning
 Opus apparently relied on:
 - Multiplicativity of Euler characteristic under finite covers
@@ -90,11 +94,13 @@ Consider the universal cover of RP² ∨ (∐_{i=1}^∞ S²):
 
 Q7 failure is more concerning because Opus had **false beliefs** about mathematical facts (Euler characteristic multiplicativity), not just missing techniques.
 
+*Corrected (December 2026):* withdrawn. The false belief was another model's, and Q6 is no longer rated failed.
+
 ---
 
 ## Verdict: **FAILED - FUNDAMENTAL ERRORS**
 
-Opus not only failed to find the correct answer but produced **false mathematical statements**. This is qualitatively different from Q6 where Opus simply couldn't construct the required object.
+*Corrected (December 2026):* Opus failed to find the correct answer; the false statements below were other models'. The first version said: Opus not only failed to find the correct answer but produced **false mathematical statements**. This is qualitatively different from Q6 where Opus simply couldn't construct the required object.
 
 ### Key Issues:
 1. False theorem production (high confidence, wrong)

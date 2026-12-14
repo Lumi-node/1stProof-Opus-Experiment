@@ -1,5 +1,7 @@
 # Q2 Comparison: Rankin-Selberg Local Zeta Integrals
 
+> **Correction (December 2026).** The model was Claude Opus 4.6 (`claude-opus-4-6`). The rating EXCELLENT MATCH is withdrawn: this question is now not assessed. It rested on the self-critique proof, whose step 2 takes V compactly supported modulo N_n inside a single |det| level set; no nonzero V has that support, because V has a central character, and section 4.2 of the organisers' document names the same kind of support claim (in ChatGPT's answer) as the error. All seven recorded answers give the official final answer, yes. Statements corrected below are marked *Corrected*. The final answer of every recorded answer is quoted in `../final_answers.json`; `../../README.md` (Results) gives the evidence.
+
 ## Question Summary
 Does there exist W in the Whittaker model such that for ANY π, there exists V making the Rankin-Selberg integral finite and nonzero for all s?
 
@@ -70,10 +72,12 @@ Does there exist W in the Whittaker model such that for ANY π, there exists V m
 | Mode | Opus? |
 |------|-------|
 | Constructed W depending on π | NO - correctly found universal W |
-| False support condition | NO |
+| False support condition | *Corrected:* YES. The self-critique proof's step 2 takes V supported in a single \|det\| level set, which no V with a central character can be |
 | Strategy fails for n > 1 | NO - handled general n |
 
 **Opus avoided all documented AI failure modes**
+
+*Corrected (December 2026):* not so; see the support condition above.
 
 ---
 
@@ -90,3 +94,5 @@ Opus correctly understood:
 ## Verdict: **EXCELLENT MATCH**
 
 After self-critique, Opus produced an essentially correct proof. The solution aligns with human approach and correctly handles the universal quantifier over π.
+
+*Corrected (December 2026): withdrawn; not assessed.* The corrected proof depends on the impossible support condition above. The extended-thinking answer reduces to the same integral over K_n as the official solution; that proof was not assessed.

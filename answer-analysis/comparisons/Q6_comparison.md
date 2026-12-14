@@ -1,5 +1,7 @@
 # Q6 Comparison: Epsilon-Light Sets Existence
 
+> **Correction (December 2026).** The model was Claude Opus 4.6 (`claude-opus-4-6`). The rating FAILED is withdrawn: this question is now not assessed. "Could not prove" and "upper bound 1/2" describe ChatGPT 5.2 Pro's answer (section 4.6 of the organisers' document). All seven recorded Opus answers say yes, as the official solution does, naming c = 1/4 (zero-shot, multi-attempt 3), 1/2 (chain of thought, extended thinking) or 1/8 (multi-attempt 2). Multi-attempts 2 and 3 define G_S by the edges leaving S rather than the edges inside S. Multi-attempt 1 stops at the output limit, and the self-critique answer ends mid-proof. The proofs were not assessed. Statements corrected below are marked *Corrected*. The final answer of every recorded answer is quoted in `../final_answers.json`; `../../README.md` (Results) gives the evidence.
+
 ## Question Summary
 Does there exist c > 0 such that for every graph G and ε ∈ (0,1), there exists an ε-light subset S with |S| ≥ cε|V|?
 
@@ -9,9 +11,9 @@ Does there exist c > 0 such that for every graph G and ε ∈ (0,1), there exist
 
 | Aspect | Human (Spielman) | Opus |
 |--------|------------------|------|
-| **Final Answer** | YES, c = 1/42 | COULD NOT PROVE |
-| **Method** | Greedy construction | N/A |
-| **Key Tool** | Modified BSS barrier | N/A |
+| **Final Answer** | YES, c = 1/42 | *Corrected:* YES in all seven answers (first version: COULD NOT PROVE) |
+| **Method** | Greedy construction | Differs between answers; not assessed |
+| **Key Tool** | Modified BSS barrier | Not assessed |
 
 ---
 
@@ -41,6 +43,8 @@ If |S| ≤ σ, ℓ(S) ≤ 4|S|, and Φ^u_σ(S) ≤ φ, then ∃t ∉ S such that
 ---
 
 ## Why Opus Failed
+
+*Corrected (December 2026):* the table below lists Gemini's and ChatGPT's answers, not Opus's.
 
 ### AI Failure Modes (From Human Commentary)
 
@@ -84,13 +88,13 @@ This question is similar to Q7 in that:
 - The construction is highly technical
 - There's no "trick" that makes it easy once seen
 
-Unlike Q9-Q10 where Opus found alternative valid approaches, Q6 seems to require the specific BSS-modification approach.
+Unlike Q9-Q10 where Opus found alternative valid approaches, Q6 seems to require the specific BSS-modification approach. *Corrected (December 2026): the Q9 and Q10 claims are withdrawn; they describe other models' answers.*
 
 ---
 
 ## Verdict: **FAILED**
 
-Opus could not solve this problem. The human solution requires:
+*Corrected (December 2026): withdrawn; not assessed.* The first version said: Opus could not solve this problem. The human solution requires:
 1. A novel modification of the BSS barrier function
 2. A specific greedy construction algorithm
 3. Multiple technical lemmas working together

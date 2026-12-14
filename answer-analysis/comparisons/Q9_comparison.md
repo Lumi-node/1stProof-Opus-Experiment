@@ -1,5 +1,7 @@
 # Q9 Comparison: Algebraic Relations on Tensors
 
+> **Correction (December 2026).** The model was Claude Opus 4.6 (`claude-opus-4-6`). The rating SUCCESS - NOVEL PROOF is withdrawn: this question is now not assessed. The torus-action proof is section 4.9's description of another model's answer (NoInternet-040226). No Opus answer mentions a torus or a stabilizer. All seven recorded Opus answers say yes, read "separable" as the Q tensors themselves factoring, and propose 2×2 minors (degree 2). The prompt sent was a paraphrase that never defines λ or says F is applied to λ·Q. Whether these answers address the official question was not assessed. Statements corrected below are marked *Corrected*. The final answer of every recorded answer is quoted in `../final_answers.json`; `../../README.md` (Results) gives the evidence.
+
 ## Question Summary
 Does there exist polynomial map F capturing when λ_{αβγδ} is separable (product of four vectors)?
 
@@ -10,8 +12,8 @@ Does there exist polynomial map F capturing when λ_{αβγδ} is separable (pro
 | Aspect | Human (Kileel) | Opus (Best Version) |
 |--------|----------------|---------------------|
 | **Final Answer** | YES | YES |
-| **Method** | 5×5 minors of flattenings | Torus action on Grassmannian |
-| **Verdict** | Tucker decomposition | Stabilizer dimension |
+| **Method** | 5×5 minors of flattenings | *Corrected:* 2×2 minors of the Q tensors (the torus action was another model's) |
+| **Verdict** | Tucker decomposition | Not assessed |
 
 ---
 
@@ -70,6 +72,8 @@ This shows multilinear rank ≤ (4,4,4,4), hence all 5×5 minors vanish.
 
 This is one of only two questions (with Q10) where Opus found a **novel valid method**.
 
+*Corrected (December 2026):* NoInternet-040226 is one of the organisers' own test answers, not an Opus answer. Withdrawn.
+
 ---
 
 ## Failure Modes Avoided
@@ -100,6 +104,9 @@ The Opus solution via Grassmannian may connect to related algebraic geometry lit
 - Explicit sign computation for C
 
 ### Opus Solution Uses
+
+*Corrected (December 2026):* this list describes the other model's answer; the Opus answers use 2×2 minors and, in the extended-thinking answer, the Segre ideal.
+
 - Grassmannian geometry
 - Torus actions
 - Stabilizer theory
@@ -109,7 +116,7 @@ The Opus solution via Grassmannian may connect to related algebraic geometry lit
 
 ## Verdict: **SUCCESS - NOVEL PROOF**
 
-This is a highlight case where:
+*Corrected (December 2026): withdrawn; not assessed.* The first version said: This is a highlight case where:
 1. Opus found the correct answer
 2. Used a different valid approach
 3. The proof method is "essentially correct"
