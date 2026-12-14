@@ -187,8 +187,13 @@ def check_final_answers(root: Path) -> tuple[list[str], int]:
                 continue
             if not entry.get("final_answer"):
                 errors.append(f"{rel}: {qid} {mode}: no final_answer")
-            if not entry.get("quote") or entry["quote"] not in record.get(answer_field(record), ""):
+            quote = entry.get("quote") or ""
+            if not quote or quote not in record.get(answer_field(record), ""):
                 errors.append(f"{rel}: {qid} {mode}: quote is not in the recorded answer")
+            said = {w.lower() for w in re.findall(r"\b(yes|no)\b", quote, re.I)}
+            if entry.get("final_answer") in ("yes", "no") and said - {entry["final_answer"]}:
+                errors.append(f"{rel}: {qid} {mode}: final_answer {entry['final_answer']!r} "
+                              f"contradicts its quote")
     return errors, checked
 
 
@@ -220,7 +225,7 @@ def selftest() -> int:
         base = Path(tmp) / "clean"
         rec_dir = base / "responses" / "Q1"
         rec_dir.mkdir(parents=True)
-        answer = "The measures are mutually singular."
+        answer = "Yes. The measures are mutually singular."
         record = {"prompt": "Q1?", "prompt_hash": sha256("Q1?"),
                   "response": answer, "response_hash": sha256(answer)}
         (rec_dir / "zero_shot.json").write_text(json.dumps(record), encoding="utf-8")
@@ -238,8 +243,8 @@ def selftest() -> int:
         (base / "answer-analysis").mkdir()
         (base / "answer-analysis" / "final_answers.json").write_text(json.dumps({
             "modes": ["zero_shot"],
-            "questions": [{"id": "Q1", "official_answer": "mutually singular", "answers": {"zero_shot": {
-                "final_answer": "mutually singular", "quote": "are mutually singular", "stop_reason": None}}}],
+            "questions": [{"id": "Q1", "official_answer": "yes", "answers": {"zero_shot": {
+                "final_answer": "yes", "quote": "Yes. The measures are", "stop_reason": None}}}],
         }), encoding="utf-8")
 
         if run(base, quiet=True):
@@ -260,7 +265,9 @@ def selftest() -> int:
             "a broken image": edit("README.md", 'src="responses/Q1/zero_shot.md"', 'src="figure.svg"'),
             "a broken anchor": edit("README.md", "(#read-the-record)", "(#read-the-results)"),
             "a quote not in the answer": edit("answer-analysis/final_answers.json",
-                                              '"are mutually singular"', '"are equivalent"'),
+                                              '"Yes. The measures are"', '"Yes. The answers are"'),
+            "a final answer its quote contradicts": edit("answer-analysis/final_answers.json",
+                                                         '"final_answer": "yes"', '"final_answer": "no"'),
             "a wrong stop reason": edit("answer-analysis/final_answers.json",
                                         '"stop_reason": null', '"stop_reason": "end_turn"'),
         }
