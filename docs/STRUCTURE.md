@@ -1,5 +1,7 @@
 # Project Structure Documentation
 
+> **Correction (December 2026).** The responses are from Claude Opus 4.6 (`claude-opus-4-6`), not Opus 4.5. `questions.json` holds each question's id, field and text (no author or hash), `q2-Nelson.pdf` is Paul Nelson's own answer to Q2, and `research-paper/figures/` does not exist. Added since: `scripts/check_integrity.py`, its CI workflow, `answer-analysis/final_answers.json` and the README figure in `docs/assets/figures/`.
+
 This document describes the organization of the 1stProof-Opus-Experiment repository.
 
 ---
@@ -15,7 +17,8 @@ This document describes the organization of the 1stProof-Opus-Experiment reposit
 ├── FirstProof_AI_logs/       # Competitor data
 ├── scripts/                  # Automation
 ├── audit_logs/               # Integrity verification
-└── docs/                     # Documentation
+├── docs/                     # Documentation
+└── .github/workflows/ci.yml  # Runs scripts/check_integrity.py
 ```
 
 ---
@@ -28,8 +31,7 @@ The primary research output.
 | File | Description |
 |------|-------------|
 | `main.tex` | LaTeX source document |
-| `main.pdf` | Compiled 11-page paper |
-| `figures/` | Paper figures (if any) |
+| `main.pdf` | Compiled paper (12 pages since the December 2026 correction) |
 
 ### `/answer-analysis/`
 Systematic comparison of AI answers vs human solutions.
@@ -37,6 +39,7 @@ Systematic comparison of AI answers vs human solutions.
 ```
 answer-analysis/
 ├── ANALYSIS_FRAMEWORK.md     # Methodology and summary
+├── final_answers.json        # Final yes/no of every answer, quoted
 ├── human-solutions/          # One file per question
 │   ├── Q1_hairer_summary.md
 │   ├── Q2_nelson_summary.md
@@ -48,7 +51,7 @@ answer-analysis/
 ```
 
 ### `/responses/`
-All Claude Opus 4.5 outputs organized by question.
+All Claude Opus 4.6 outputs organized by question.
 
 ```
 responses/
@@ -57,9 +60,9 @@ responses/
 │   ├── zero_shot.md             # Human-readable
 │   ├── chain_of_thought.json
 │   ├── chain_of_thought.md
-│   ├── multi_attempt_1.md
-│   ├── multi_attempt_2.md
-│   ├── multi_attempt_3.md
+│   ├── multi_attempt_1.json, multi_attempt_1.md
+│   ├── multi_attempt_2.json, multi_attempt_2.md
+│   ├── multi_attempt_3.json, multi_attempt_3.md
 │   ├── self_critique.json
 │   ├── self_critique.md
 │   ├── extended_thinking_continued.json
@@ -80,7 +83,7 @@ Original benchmark questions.
 
 | File | Description |
 |------|-------------|
-| `questions.json` | All 10 questions with metadata (author, field, hash) |
+| `questions.json` | All 10 questions as sent, each with its id and field |
 
 ### `/FirstProof_AI_logs/`
 Competitor AI solutions from First Proof team.
@@ -95,7 +98,7 @@ FirstProof_AI_logs/
 │   ├── Hairer-internet.pdf
 │   ├── Hairer-no-internet.pdf
 │   └── ...
-└── q2-Nelson.pdf             # Sample question PDF
+└── q2-Nelson.pdf             # Paul Nelson's own answer to Q2
 ```
 
 ### `/scripts/`
@@ -105,7 +108,8 @@ Experiment automation and verification.
 |--------|---------|
 | `run_experiment.py` | Run API calls for all questions/modes |
 | `validate_setup.py` | Verify environment configuration |
-| `verify_hashes.py` | Verify response integrity via SHA-256 |
+| `verify_hashes.py` | Out of date: looks for an older layout (see README) |
+| `check_integrity.py` | Checks every hash, `.md` copy, the audit log, the quotes in `final_answers.json` and the README's links; runs in CI |
 
 ### `/audit_logs/`
 Cryptographic audit trail for reproducibility.
@@ -121,6 +125,7 @@ Project documentation.
 docs/
 ├── STRUCTURE.md              # This file
 ├── human_solutions.txt       # Quick answer reference
+├── assets/figures/           # README figure and the script that draws it
 └── archive/                  # Historical documents
     ├── PAPER.md              # Pre-analysis draft
     ├── SUMMARY.md            # Pre-analysis TL;DR
@@ -169,4 +174,4 @@ research-paper/main.tex → main.pdf
 
 ---
 
-*Last updated: February 14, 2026*
+*Last updated: February 14, 2026; corrected December 2026*
