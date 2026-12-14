@@ -39,6 +39,8 @@ This shows multilinear rank ≤ (4,4,4,4), hence all 5×5 minors vanish.
 
 ## Opus Solution (Novel Approach!)
 
+*Corrected (December 2026):* this section describes another model's answer (NoInternet-040226, section 4.9 of the organisers' document), not Opus's. The Opus answers propose 2×2 minors of the Q tensors.
+
 ### Different Method: Torus Action
 
 **Key Idea**: Study the torus (R*)^n × (R*)^n × (R*)^n × (R*)^n acting on the space
@@ -51,6 +53,8 @@ This shows multilinear rank ≤ (4,4,4,4), hence all 5×5 minors vanish.
 ---
 
 ## Comparison: Two Valid Approaches
+
+*Corrected (December 2026):* the "Opus Approach" below is the other model's; withdrawn.
 
 ### Human (Kileel) Approach
 - Direct tensor algebra

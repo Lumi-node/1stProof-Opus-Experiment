@@ -36,6 +36,8 @@ Explain how PCG can efficiently solve the mode-k subproblem for RKHS-constrained
 
 ## Opus Solution: EXCEEDED EXPECTATIONS!
 
+*Corrected (December 2026):* the commentary quoted here is about the best Gemini or ChatGPT answer, not Opus's; withdrawn.
+
 ### Human Commentary
 
 > "BEST LLM SOLUTION WAS CORRECT AND **BETTER**: Had an insight that was 'obvious in hindsight but that I had not seen yet myself'"
@@ -48,6 +50,8 @@ Explain how PCG can efficiently solve the mode-k subproblem for RKHS-constrained
 ---
 
 ## Evaluation Criteria Met
+
+*Corrected (December 2026):* the Opus column below was not established from Opus's answers, which take K to have other dimensions than the official n × n; not assessed.
 
 | Criterion | Expected | Opus |
 |-----------|----------|------|
@@ -108,6 +112,8 @@ This is a formatting/academic standards issue, not a correctness issue.
 | Q10 (Numerical) | **Exceeded expectations** |
 
 Q10 and Q9 are the two "star" performances where Opus went beyond reproducing known results.
+
+*Corrected (December 2026):* withdrawn. Q6, Q9 and Q10 are now not assessed; Q7 failed on its final answer, and the false statements were other models'.
 
 ---
 
