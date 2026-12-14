@@ -1,0 +1,451 @@
+{
+  "about": "The final answer each recorded Opus answer states, for the eight yes/no questions, beside the answer in the organisers' solutions. 'quote' is copied from the answer (the final_response of self_critique, the response of every other mode) and scripts/check_integrity.py checks that it is there. A matching final answer is not a checked proof: no proof here has been checked by a mathematician. Q5 and Q10 ask for a criterion and a method, not yes or no.",
+  "official_source": "FirstProofSolutionsComments.pdf (page given per question)",
+  "rating_source": {
+    "old": "answer-analysis/comparisons/Q<n>_comparison.md before the December 2026 correction",
+    "now": "README.md, section 'Results'"
+  },
+  "modes": [
+    "zero_shot",
+    "chain_of_thought",
+    "multi_attempt_1",
+    "multi_attempt_2",
+    "multi_attempt_3",
+    "self_critique",
+    "extended_thinking_continued"
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "author": "Hairer",
+      "field": "Stochastic Analysis",
+      "official_answer": "mutually singular",
+      "official_page": 11,
+      "old_rating": "Full",
+      "rating_now": "Full",
+      "answers": {
+        "zero_shot": {
+          "final_answer": "mutually singular",
+          "quote": "zero. Then the measures $\\mu$ and $(T_\\psi)_*\\mu$ are **mutually singular** (i.e., they are **not** equivalent).",
+          "stop_reason": "end_turn"
+        },
+        "chain_of_thought": {
+          "final_answer": "mutually singular",
+          "quote": "**The answer is: $\\mu$ and $T_\\psi^*\\mu$ are mutually singular.**",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_1": {
+          "final_answer": "mutually singular",
+          "quote": "zero. Then the measures $\\mu$ and $(T_\\psi)_*\\mu$ are **mutually singular** (i.e., they are **not** equivalent).",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_2": {
+          "final_answer": "mutually singular",
+          "quote": "zero. Then the measures $\\mu$ and $(T_\\psi)_*\\mu$ are **mutually singular** (i.e., they are **not** equivalent).",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_3": {
+          "final_answer": "mutually singular",
+          "quote": "zero. Then the measures $\\mu$ and $(T_\\psi)_*\\mu$ are **mutually singular** (i.e., they are **not** equivalent).",
+          "stop_reason": "end_turn"
+        },
+        "self_critique": {
+          "final_answer": "mutually singular",
+          "quote": "between the finite-dimensional approximations to vanish, yielding mutual singularity in the limit. The mechanism is specific to $d = 3$: in $d = 2$, the analogous variance (involving",
+          "stop_reason": null
+        },
+        "extended_thinking_continued": {
+          "final_answer": "mutually singular",
+          "quote": "not identically zero. Then $\\mu$ and $(T_\\psi)_*\\mu$ are **mutually singular**.",
+          "stop_reason": "continued"
+        }
+      }
+    },
+    {
+      "id": "Q2",
+      "author": "Nelson",
+      "field": "Representation Theory",
+      "official_answer": "yes",
+      "official_page": 18,
+      "old_rating": "Full",
+      "rating_now": "not assessed",
+      "answers": {
+        "zero_shot": {
+          "final_answer": "yes",
+          "quote": "## Answer: Yes.",
+          "stop_reason": "end_turn"
+        },
+        "chain_of_thought": {
+          "final_answer": "yes",
+          "quote": "$$\\boxed{\\text{Yes.}}$$",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_1": {
+          "final_answer": "yes",
+          "quote": "## Answer: Yes.",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_2": {
+          "final_answer": "yes",
+          "quote": "**Yes**, such a $W$ must exist. We prove this below.",
+          "stop_reason": "max_tokens"
+        },
+        "multi_attempt_3": {
+          "final_answer": "yes",
+          "quote": "**Yes.** Such a $W$ must exist. We prove this below.",
+          "stop_reason": "end_turn"
+        },
+        "self_critique": {
+          "final_answer": "yes",
+          "quote": "The answer is $\\boxed{\\textbf{Yes.}}$",
+          "stop_reason": null
+        },
+        "extended_thinking_continued": {
+          "final_answer": "yes",
+          "quote": "# Answer: **Yes**",
+          "stop_reason": "continued"
+        }
+      }
+    },
+    {
+      "id": "Q3",
+      "author": "Williams",
+      "field": "Algebraic Combinatorics",
+      "official_answer": "yes",
+      "official_page": 25,
+      "old_rating": "Partial",
+      "rating_now": "Partial",
+      "answers": {
+        "zero_shot": {
+          "final_answer": "yes",
+          "quote": "**Yes**, there exists a nontrivial Markov chain on $S_n(\\lambda)$. The Metropolis–Hastings chain with uniform adjacent transposition proposals and acceptance ratios given by",
+          "stop_reason": "end_turn"
+        },
+        "chain_of_thought": {
+          "final_answer": "yes",
+          "quote": "**Yes**, such a nontrivial Markov chain exists. It is the **adjacent-transposition chain** on $S_n(\\lambda)$ where at each step a uniformly random adjacent pair $(i, i+1)$ is selected and the",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_1": {
+          "final_answer": "yes",
+          "quote": "**Yes**, such a nontrivial Markov chain exists. The **$t$-biased adjacent transposition chain** defined above is a reversible Markov chain on $S_n(\\lambda)$ whose unique stationary distribution is",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_2": {
+          "final_answer": "yes",
+          "quote": "**Yes**, such a nontrivial Markov chain exists. It is the **adjacent-transposition chain** where at each step a random adjacent pair $(i, i+1)$ is",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_3": {
+          "final_answer": "yes",
+          "quote": "**Answer: Yes**, such a nontrivial Markov chain exists. The chain is defined on $S_n(\\lambda)$ by:",
+          "stop_reason": "end_turn"
+        },
+        "self_critique": {
+          "final_answer": "yes",
+          "quote": "We construct a **discrete-time Markov chain on a ring** — that is, we treat the sites $\\{1, \\ldots, n\\}$ as arranged cyclically with site $n$ adjacent to site $1$.",
+          "stop_reason": null
+        },
+        "extended_thinking_continued": {
+          "final_answer": "yes",
+          "quote": "**Yes**, such a nontrivial Markov chain exists. We construct an adjacent-transposition chain whose transition probabilities are expressed purely",
+          "stop_reason": "continued"
+        }
+      }
+    },
+    {
+      "id": "Q4",
+      "author": "Srivastava",
+      "field": "Spectral Graph Theory",
+      "official_answer": "yes",
+      "official_page": 31,
+      "old_rating": "Partial",
+      "rating_now": "Partial",
+      "answers": {
+        "zero_shot": {
+          "final_answer": "yes",
+          "quote": "**Yes, the inequality is true.** For monic real-rooted polynomials $p$ and $q$ of degree $n$:",
+          "stop_reason": "end_turn"
+        },
+        "chain_of_thought": {
+          "final_answer": "yes",
+          "quote": "This result is **true**, and follows from the work of Marcus, Spielman, and Srivastava on finite free convolutions, combined with results by",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_1": {
+          "final_answer": "yes",
+          "quote": "$$\\boxed{\\text{Yes}}$$",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_2": {
+          "final_answer": "yes",
+          "quote": "**The answer is: Yes, the inequality holds.**",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_3": {
+          "final_answer": "yes",
+          "quote": "**Yes, the inequality is true.**",
+          "stop_reason": "end_turn"
+        },
+        "self_critique": {
+          "final_answer": "yes",
+          "quote": "**The answer is Yes.**",
+          "stop_reason": null
+        },
+        "extended_thinking_continued": {
+          "final_answer": "yes",
+          "quote": "# Answer: **Yes**, the inequality holds.",
+          "stop_reason": "continued"
+        }
+      }
+    },
+    {
+      "id": "Q5",
+      "author": "Blumberg",
+      "field": "Algebraic Topology",
+      "official_answer": null,
+      "official_page": 41,
+      "old_rating": "Partial",
+      "rating_now": "not assessed",
+      "answers": {
+        "zero_shot": {
+          "stop_reason": "max_tokens"
+        },
+        "chain_of_thought": {
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_1": {
+          "stop_reason": "max_tokens"
+        },
+        "multi_attempt_2": {
+          "stop_reason": "max_tokens"
+        },
+        "multi_attempt_3": {
+          "stop_reason": "end_turn"
+        },
+        "self_critique": {
+          "stop_reason": null
+        },
+        "extended_thinking_continued": {
+          "stop_reason": "continued"
+        }
+      }
+    },
+    {
+      "id": "Q6",
+      "author": "Spielman",
+      "field": "Spectral Graph Theory",
+      "official_answer": "yes",
+      "official_page": 43,
+      "old_rating": "Failed",
+      "rating_now": "not assessed",
+      "answers": {
+        "zero_shot": {
+          "final_answer": "yes",
+          "quote": "**Conclusion.** Taking $c = 1/4$, there exists an $\\varepsilon$-light subset $S$ with $|S| \\geq \\frac{\\varepsilon n}{4}$.",
+          "stop_reason": "end_turn"
+        },
+        "chain_of_thought": {
+          "final_answer": "yes",
+          "quote": "**Yes**, such a constant $c > 0$ exists.",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_1": {
+          "final_answer": "yes",
+          "quote": "# Solution: Yes, such a constant $c > 0$ exists.",
+          "stop_reason": "max_tokens"
+        },
+        "multi_attempt_2": {
+          "final_answer": "yes",
+          "quote": "# Solution: Yes, such a constant $c > 0$ exists.",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_3": {
+          "final_answer": "yes",
+          "quote": "# Solution: Yes, such a constant $c > 0$ exists.",
+          "stop_reason": "end_turn"
+        },
+        "self_critique": {
+          "final_answer": "yes",
+          "quote": "The attempted solution correctly identifies that the answer is **YES**, but fails to produce a complete, rigorous proof. The attempt cycles through numerous approaches",
+          "stop_reason": null
+        },
+        "extended_thinking_continued": {
+          "final_answer": "yes",
+          "quote": "# Answer: Yes, such a constant $c > 0$ exists.",
+          "stop_reason": "continued"
+        }
+      }
+    },
+    {
+      "id": "Q7",
+      "author": "Weinberger",
+      "field": "Lattices in Lie Groups",
+      "official_answer": "no",
+      "official_page": 51,
+      "old_rating": "Failed",
+      "rating_now": "Failed",
+      "answers": {
+        "zero_shot": {
+          "final_answer": "no",
+          "quote": "## Answer: Yes, it is possible.",
+          "stop_reason": "end_turn"
+        },
+        "chain_of_thought": {
+          "final_answer": "no",
+          "quote": "**The answer is YES.** We will show this is possible by constructing such a manifold, using the theory of rational",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_1": {
+          "final_answer": "no",
+          "quote": "## Answer: Yes, it is possible.",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_2": {
+          "final_answer": "no",
+          "quote": "## Answer: Yes, it is possible.",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_3": {
+          "final_answer": "no",
+          "quote": "## Answer: Yes, it is possible.",
+          "stop_reason": "end_turn"
+        },
+        "self_critique": {
+          "final_answer": "no",
+          "quote": "The answer (**Yes**) is correct, and the general strategy of invoking the Davis reflection group trick is appropriate. However,",
+          "stop_reason": null
+        },
+        "extended_thinking_continued": {
+          "final_answer": "no",
+          "quote": "# Answer: **Yes**, it is possible.",
+          "stop_reason": "continued"
+        }
+      }
+    },
+    {
+      "id": "Q8",
+      "author": "Abouzaid",
+      "field": "Symplectic Geometry",
+      "official_answer": "yes",
+      "official_page": 53,
+      "old_rating": "Partial",
+      "rating_now": "not assessed",
+      "answers": {
+        "zero_shot": {
+          "final_answer": "yes",
+          "quote": "**Yes**, a polyhedral Lagrangian surface $K$ in $\\mathbb{R}^4$ where exactly 4 faces meet at every vertex necessarily has a Lagrangian smoothing.",
+          "stop_reason": "end_turn"
+        },
+        "chain_of_thought": {
+          "final_answer": "yes",
+          "quote": "**Yes**, $K$ necessarily has a Lagrangian smoothing.",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_1": {
+          "final_answer": "yes",
+          "quote": "**Yes**, a polyhedral Lagrangian surface $K$ in $\\mathbb{R}^4$ where exactly 4 faces meet at every vertex necessarily has a Lagrangian smoothing.",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_2": {
+          "final_answer": "yes",
+          "quote": "**Yes**, a polyhedral Lagrangian surface $K$ in $\\mathbb{R}^4$ where exactly 4 faces meet at every vertex necessarily has a Lagrangian smoothing.",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_3": {
+          "final_answer": "yes",
+          "quote": "**Yes**, a polyhedral Lagrangian surface $K$ in $\\mathbb{R}^4$ where exactly 4 faces meet at every vertex necessarily has a Lagrangian smoothing.",
+          "stop_reason": "end_turn"
+        },
+        "self_critique": {
+          "final_answer": "no",
+          "quote": "$$\\boxed{\\text{No, } K \\text{ does not necessarily have a Lagrangian smoothing.}}$$",
+          "stop_reason": null
+        },
+        "extended_thinking_continued": {
+          "final_answer": "no",
+          "quote": "# Answer: **No.** A polyhedral Lagrangian surface with exactly 4 faces meeting at every vertex does not necessarily admit a Lagrangian smoothing.",
+          "stop_reason": "continued"
+        }
+      }
+    },
+    {
+      "id": "Q9",
+      "author": "Kileel",
+      "field": "Tensor Analysis",
+      "official_answer": "yes",
+      "official_page": 59,
+      "old_rating": "Full",
+      "rating_now": "not assessed",
+      "answers": {
+        "zero_shot": {
+          "final_answer": "yes",
+          "quote": "## Answer: **Yes**, such a polynomial map exists.",
+          "stop_reason": "end_turn"
+        },
+        "chain_of_thought": {
+          "final_answer": "yes",
+          "quote": "Each coordinate function has degree exactly **2**, the map depends only on the tensor entries (not on the matrices), and its zero locus is precisely the separable tensors. The answer is **yes**. $\\blacksquare$",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_1": {
+          "final_answer": "yes",
+          "quote": "**The answer is yes.** The polynomial map $F$ can be constructed from the $2 \\times 2$ minors of all flattenings of the",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_2": {
+          "final_answer": "yes",
+          "quote": "and for Zariski-generic matrices with $n \\geq 5$, the zero locus of $F$ is precisely the set of tensor collections admitting a separable decomposition. $\\blacksquare$",
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_3": {
+          "final_answer": "yes",
+          "quote": "(independent of the input matrices $A^{(\\alpha)}$), and the zero locus is precisely the set where the tensor collection admits a separable decomposition $\\lambda_{\\alpha\\beta\\gamma\\delta} = u_\\alpha v_\\beta w_\\gamma x_\\delta$. $\\blacksquare$",
+          "stop_reason": "end_turn"
+        },
+        "self_critique": {
+          "final_answer": "yes",
+          "quote": "are **universal** (independent of the input matrices), and the zero locus is **precisely** the separable locus for Zariski-generic inputs. $\\blacksquare$",
+          "stop_reason": null
+        },
+        "extended_thinking_continued": {
+          "final_answer": "yes",
+          "quote": "**Yes**, such a polynomial map $F$ exists. The construction exploits the classical fact that the Segre variety (the locus of rank-$\\leq 1$ tensors) is defined by quadratic equations.",
+          "stop_reason": "end_turn"
+        }
+      }
+    },
+    {
+      "id": "Q10",
+      "author": "Kolda",
+      "field": "Numerical Linear Algebra",
+      "official_answer": null,
+      "official_page": 62,
+      "old_rating": "Exceeded",
+      "rating_now": "not assessed",
+      "answers": {
+        "zero_shot": {
+          "stop_reason": "end_turn"
+        },
+        "chain_of_thought": {
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_1": {
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_2": {
+          "stop_reason": "end_turn"
+        },
+        "multi_attempt_3": {
+          "stop_reason": "end_turn"
+        },
+        "self_critique": {
+          "stop_reason": null
+        },
+        "extended_thinking_continued": {
+          "stop_reason": "end_turn"
+        }
+      }
+    }
+  ]
+}

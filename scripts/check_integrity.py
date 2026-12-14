@@ -10,6 +10,9 @@
    scripts/run_experiment.py computes it.
 4. Every local link and image in README.md points to a file or directory that
    exists, and every link to #anchor names a heading of the README.
+5. Every quote in answer-analysis/final_answers.json (the sentence in which an
+   answer states its final yes or no) appears in that answer's record, and the
+   stop reason it lists is the recorded one.
 
 Standard library only. Exits 0 when every check passes and 1 otherwise.
 
@@ -158,11 +161,43 @@ def check_readme_links(root: Path, readme: str = "README.md") -> tuple[list[str]
     return errors, checked
 
 
+def check_final_answers(root: Path) -> tuple[list[str], int]:
+    rel = Path("answer-analysis") / "final_answers.json"
+    if not (root / rel).exists():
+        return [f"{rel}: missing"], 0
+    data = json.loads((root / rel).read_text(encoding="utf-8"))
+    errors, checked = [], 0
+    for question in data.get("questions", []):
+        qid = question["id"]
+        answers = question.get("answers", {})
+        for mode in data.get("modes", []):
+            if mode not in answers:
+                errors.append(f"{rel}: {qid} has no entry for {mode}")
+                continue
+            entry = answers[mode]
+            path = root / "responses" / qid / f"{mode}.json"
+            if not path.exists():
+                errors.append(f"{rel}: {qid} {mode}: no record {path.relative_to(root)}")
+                continue
+            record = json.loads(path.read_text(encoding="utf-8"))
+            checked += 1
+            if entry.get("stop_reason") != record.get("stop_reason"):
+                errors.append(f"{rel}: {qid} {mode}: stop_reason differs from the record")
+            if question.get("official_answer") is None:
+                continue
+            if not entry.get("final_answer"):
+                errors.append(f"{rel}: {qid} {mode}: no final_answer")
+            if not entry.get("quote") or entry["quote"] not in record.get(answer_field(record), ""):
+                errors.append(f"{rel}: {qid} {mode}: quote is not in the recorded answer")
+    return errors, checked
+
+
 CHECKS = (
     ("hashes in response records", check_records),
     ("readable copies (.md)", check_readable_copies),
     ("audit log and master hash", check_audit_log),
     ("README local links and images", check_readme_links),
+    ("final answers quoted from the records", check_final_answers),
 )
 
 
@@ -200,6 +235,12 @@ def selftest() -> int:
             "# Title\n\n## Read the record\n\nSee [the answer](responses/Q1/zero_shot.md), "
             "[below](#read-the-record) and <img src=\"responses/Q1/zero_shot.md\">.\n"
             "```\n[not a link](missing.md)\n```\n", encoding="utf-8")
+        (base / "answer-analysis").mkdir()
+        (base / "answer-analysis" / "final_answers.json").write_text(json.dumps({
+            "modes": ["zero_shot"],
+            "questions": [{"id": "Q1", "official_answer": "mutually singular", "answers": {"zero_shot": {
+                "final_answer": "mutually singular", "quote": "are mutually singular", "stop_reason": None}}}],
+        }), encoding="utf-8")
 
         if run(base, quiet=True):
             print("selftest: the clean copy should pass and did not")
@@ -218,6 +259,10 @@ def selftest() -> int:
             "a broken file link": edit("README.md", "responses/Q1/zero_shot.md)", "responses/Q1/gone.md)"),
             "a broken image": edit("README.md", 'src="responses/Q1/zero_shot.md"', 'src="figure.svg"'),
             "a broken anchor": edit("README.md", "(#read-the-record)", "(#read-the-results)"),
+            "a quote not in the answer": edit("answer-analysis/final_answers.json",
+                                              '"are mutually singular"', '"are equivalent"'),
+            "a wrong stop reason": edit("answer-analysis/final_answers.json",
+                                        '"stop_reason": null', '"stop_reason": "end_turn"'),
         }
         missed = []
         for name, plant in faults.items():
